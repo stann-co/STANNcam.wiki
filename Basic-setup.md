@@ -27,4 +27,6 @@ draw_set_halign(fa_right)
 draw_text(global.gui_w,0,"I'm text in the corner");
 ```
 
+***
+
 For a more in-depth example check the example project in releases
