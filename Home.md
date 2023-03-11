@@ -1,6 +1,7 @@
 # About
-STANNcam is a camera and resolution manager system for GameMaker-LTS (and onwards)
-It foregoes gamemakers viewports and application surface, and instead gives full control on where and in which order to draw your different cameras contents to the screen.
+STANNcam is a camera and resolution manager system for GameMaker-LTS (and onwards)  
+It foregoes gamemakers viewports and application_surface,  
+and instead gives full control on where and in which order to draw your different camera's contents to the screen.
 
 # Features
 * Ability to add/clone/remove up to 8 cameras at runtime easily
@@ -10,7 +11,7 @@ It foregoes gamemakers viewports and application surface, and instead gives full
 * Change display resolution, fullscreen, keep aspect-ratio. at runtime
 * Ability to draw camera contents directly on an object in a level (can be used for TV/Monitor/portal effects)
 * Easily apply shaders to everything drawn
-* Draw dynamic background before or after camera content is drawn
+* Draw stuff before and after the camera is drawn (useful for dynamic backgrounds/foregrounds)
 
 # Documentation
 [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup)  
