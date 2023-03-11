@@ -14,7 +14,7 @@ It foregoes gamemakers viewports and application surface, and instead gives full
 
 # Documentation
 [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup)  
-[Method & Variable definitions](https://github.com/jack27121/STANNcam/wiki/STANNcam)
+[Methods & Variable definitions](https://github.com/jack27121/STANNcam/wiki/STANNcam)
 
 # Credits
 STANNcam is developed and maintained by Jack Conradsen  (STANN.co),  
