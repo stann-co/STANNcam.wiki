@@ -12,7 +12,8 @@ Initializes stanncam with different resolutions
 
 **Example**:
 ```gml
-stanncam_init(320,240,1920,1080); //gui by default is identical to the game resolution, so if that's what we want we can just not specify it
+stanncam_init(320,240,1920,1080);
+//gui by default is identical to the game resolution, so if that's what we want we can just not specify it
 ```
 
 It also sets these global variables which you can use throughout your game afterwards  
