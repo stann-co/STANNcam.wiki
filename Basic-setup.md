@@ -29,4 +29,4 @@ draw_text(global.gui_w,0,"I'm text in the corner");
 
 ***
 
-For a more in-depth example check the example project in releases
+For a more in-depth example check the example project in [Releases](https://github.com/jack27121/STANNcam/releases)
