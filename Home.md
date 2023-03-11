@@ -13,11 +13,12 @@ It foregoes gamemakers viewports and application surface, and instead gives full
 * Draw dynamic background before or after camera content is drawn
 
 # Documentation
+[Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup)  
+[Method & Variable definitions](https://github.com/jack27121/STANNcam/wiki/STANNcam)
 
 # Credits
-STANNcam is developed and maintained by Jack Conradsen  (STANN.co),
-with contributions from
-@bfrymire
+STANNcam is developed and maintained by Jack Conradsen  (STANN.co),  
+with contributions from @bfrymire
 
 # Feedback/contact
 If you have any issues, feedback or questions, you can create an issue here on github,
