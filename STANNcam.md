@@ -26,3 +26,27 @@ It also sets these global variables which you can use throughout your game after
 |global.gui_w|GUI width|
 |global.gui_h|GUI height|
 |global.stanncams|array with all stanncams, filled with -1 by default|
+
+# STANNcam manager methods
+These methods controls the general variables in stanncam, and stuff such as resolution, fullscreen
+
+## stanncam_set_resolution(resolution_w,resolution_h)
+Changes the display resolution of the game. It scales the game up to match, so everything will still look pixel-perfect  
+it also updates `global.res_w` & `global.res_h`
+|Argument|Type|Description|
+|-|-|-|
+|resolution_w, resolution_w|Integer|The new display resolution|
+
+## stanncam_toggle_fullscreen()
+It toggles fullscreen for the game, and updates the resolution variables to match  
+If you wanna check if the game is already in fullscreen just use `window_get_fullscreen()`
+
+## stanncam_toggle_keep_aspect_ratio()
+It toggles wether the game should maintain it's aspect ratio.  
+If your game res is 640x480(4:3)  
+But your display resolution is 1920x1080(16:9) Then the game will be stretched out to match.
+So if you don't want that you can toggle it on, this will effectively overwrite the display resolution to 1440x1080(4:3)
+
+## stanncam_get_keep_aspect_ratio()
+Returns wether the game has keep aspect ratio enabled  
+*Returns*: Boolean
