@@ -1,7 +1,6 @@
 # Installation
 Go to the [Releases tab](https://github.com/jack27121/STANNcam/releases)  
-Find the latest version and download the stanncam.yymps
-In your project go to `tools > Import local package`  
+Find the latest version and download stanncam.yymps In your project go to `tools > Import local package`  
 Import stanncam.yymps and import the stanncam folder. Everything else is purely for the example project
 
 # Basic setup
