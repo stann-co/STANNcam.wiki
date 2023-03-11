@@ -120,7 +120,8 @@ Draws the camera contents to the screen, the size will match the cameras width a
 |Argument|Type|Description|
 |-|-|-|
 |x, y|`Float`|The position on the display to draw the camera's view|
-|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1
+|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1|
+
 *Example*:
 In the your camera objects post_draw event
 ```gml
