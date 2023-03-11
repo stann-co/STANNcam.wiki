@@ -5,14 +5,16 @@ But if you already have a game manager object, you can use that as well.
 
 ## Create event
 ```gml
-//If you have resolution settings saved as an external file, you can load them and use when initializing stanncam
+//If you have resolution settings saved as an external file,  
+//you can load them and use when initializing stanncam
 stanncam_init(320,240,1920,1080);
 global.main_camera = new stanncam(obj_player.x,obj_player.y,global.game_w,global.game_h);
 global.main_camera.follow = obj_player; //will follow the player object
 ```
 
 ## Post-Draw event
-The application surface is turned off so if you want your main camera to show up you need use it's draw method in the post-draw event
+The application surface is turned off so if you want your main camera to show up,  
+you need use it's draw method in the post-draw event
 ```gml
 //Here you also have the option to apply shaders before the cameras content is drawn.
 //Or if you have a special parralax background object in your room, you could draw it's surface before the camera
@@ -20,7 +22,8 @@ global.main_camera.draw(0,0);
 ```
 
 ## Draw GUI
-if you want GUI elements drawn in the corners of the screen you can use global.gui_w & global.gui_h to get the coordinates right
+if you want GUI elements drawn in the corners of the screen,  
+you can use global.gui_w & global.gui_h to get the coordinates right
 ```gml
 //draws text in the top right corner of the screen
 draw_set_halign(fa_right)
