@@ -14,6 +14,7 @@ and instead gives full control on where and in which order to draw your differen
 # Credits
 STANNcam is developed and maintained by Jack Conradsen  (STANN.co),  
 with contributions from @bfrymire
+Logo created by [chocoholicmonkey](https://chocoholicmonkey.newgrounds.com/)
 
 # Feedback/contact
 If you have any issues, feedback or questions, you can create an issue here on github,
