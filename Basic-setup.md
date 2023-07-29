@@ -18,7 +18,7 @@ global.main_camera.follow = obj_player; //will follow the player object
 
 ## Post-Draw event
 The application surface is turned off so if you want your main camera to show up,  
-you need use it's draw method in the post-draw event
+you need to use it's draw method in the post-draw event
 ```gml
 //Here you also have the option to apply shaders before the cameras content is drawn.
 //Or if you have a special parralax background object in your room you could draw it first
