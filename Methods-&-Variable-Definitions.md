@@ -33,33 +33,33 @@ It also sets these global variables which you can use throughout your game after
 # STANNcam manager methods
 These methods controls the general variables in stanncam, and stuff such as resolution and setting whether the game should be fullscreened or windowed
 
-## stanncam_set_resolution(resolution_w,resolution_h)
+### stanncam_set_resolution(resolution_w,resolution_h)
 Changes the display resolution of the game. It scales the game up to match, so everything will still look pixel-perfect  
 it also updates `global.res_w` & `global.res_h`
 |Argument|Type|Description|
 |-|-|-|
 |resolution_w, resolution_w|`Integer`|The new display/window resolution|
 
-## stanncam_set_window_mode(window_mode)
+### stanncam_set_window_mode(window_mode)
 set game to be windowed/fullscreen/borderless
 it also updates `global.window_mode`
 |Argument|Type|Description|
 |-|-|-|
 |window_mode|`STANNCAM_WINDOW_MODE`|The window mode either <br> `windowed`, `fullscreen`, `borderless`|
 
-## stanncam_set_windowed()
+### stanncam_set_windowed()
 sets game to be windowed
 it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.windowed)`
 
-## stanncam_set_fullscreen()
+### stanncam_set_fullscreen()
 sets game to be fullscreened
 it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.fullscreen)`
 
-## stanncam_set_borderless()
+### stanncam_set_borderless()
 sets game to be borderless
 it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.borderless)`
 
-## stanncam_set_keep_aspect_ratio(on_off)
+### stanncam_set_keep_aspect_ratio(on_off)
 It sets whether the game should maintain it's aspect ratio. *It is on by default*  
 If your game res is 640x480(4:3)  
 But your display resolution is 1920x1080(16:9) Then the game will be stretched out to match.
@@ -69,19 +69,19 @@ So if you don't want that you can toggle it on, this will effectively overwrite 
 |-|-|-|
 |on_off|`boolean`|either enables or disables it|
 
-## stanncam_get_keep_aspect_ratio()
+### stanncam_get_keep_aspect_ratio()
 Returns whether the game has *keep aspect ratio* enabled  
 *Returns*: `Boolean`
 
-## stanncam_fullscreen_ratio_compensate_x()
-## stanncam_fullscreen_ratio_compensate_y()
+### stanncam_fullscreen_ratio_compensate_x()
+### stanncam_fullscreen_ratio_compensate_y()
 If *keep aspect ratio* is turned on, and the window is wider than the resolution
 Then the game wouldn't match the display resolutions, and so when drawing the game there would be a lot of black space on the right of the screen.
 This methods returns half of that empty space, so the drawing can be offset and appear in the middle of the screen  
 The `stanncam.draw` method already uses this by default, so it's rarely needed  
 *Returns*: `Float`
 
-## stanncam_set_gui_resolution(gui_w,gui_h)
+### stanncam_set_gui_resolution(gui_w,gui_h)
 Changes the GUI resolution of the game.
 it also updates `global.gui_w` & `global.gui_h`
 |Argument|Type|Description|
@@ -89,18 +89,18 @@ it also updates `global.gui_w` & `global.gui_h`
 |gui_w, gui_w|`Integer`|The new GUI resolution|
 
 
-## stanncam_get_gui_scale_x()
-## stanncam_get_gui_scale_y()
+### stanncam_get_gui_scale_x()
+### stanncam_get_gui_scale_y()
 How much bigger the GUI resolution is from the game resolution  
 *Returns*: `Float` 
 
-## stanncam_get_res_scale_x()
-## stanncam_get_res_scale_y()
+### stanncam_get_res_scale_x()
+### stanncam_get_res_scale_y()
 How much bigger the Display resolution is from the game resolution  
 *Returns*: `Float` 
 
 # STANNcam instance methods/variables
-## new stanncam(x,y,width,height,surface_extra_on,smooth_draw)
+### new stanncam(x,y,width,height,surface_extra_on,smooth_draw)
 This creates a new stanncam instance, you can use to follow a player object or other and then display it's contents to the screen
 |Argument|Type|Description|
 |-|-|-|
@@ -143,7 +143,7 @@ These are all variables that can be gotten or set
 |surface_extra_on|`Boolean`|Get & Set|Wether the camera should draw to an extra surface, allowing it to draw itself recursively|
 |surface_extra|`surface_id`|Get|If `surface_extra_on` is true, this surface will copy the contents from surface at the end of every frame onto itself|
 
-## .draw(x,y,scale_x,scale_y)
+### .draw(x,y,scale_x,scale_y)
 Draws the camera contents to the screen, the size will match the cameras width and height
 |Argument|Type|Description|
 |-|-|-|
@@ -162,7 +162,7 @@ cam2.draw(global.width/2,0);
 ```
 Would draw 2 cameras next to eachother, as a split-screen
 
-## .draw_part(x,y,scale_x,scale_y,left,top,width,height)
+### .draw_part(x,y,scale_x,scale_y,left,top,width,height)
 works similar to draw_sprite_part. You can draw the camera and have it be cropped
 |Argument|Type|Description|
 |-|-|-|
@@ -178,7 +178,7 @@ cam1.draw(0,0,1,1,10,10,200,200);
 //draw the camera contents, but cropped
 ```
 
-## .draw_special(draw_func,x,y,surface_width,surface_height,scale_x,scale_y)
+### .draw_special(draw_func,x,y,surface_width,surface_height,scale_x,scale_y)
 With this you can include a callback and draw anything, and still have it scaled and conform to the camera system. This could be useful if you want to draw a fancy background or foreground that conforms to the game
 |Argument|Type|Description|
 |-|-|-|
@@ -217,7 +217,7 @@ cam1.draw(0,0);
 //draw a fancy parralax background before the main camera gets drawn
 ```
 
-## .draw_surf(draw_func,x,y,surface_width,surface_height,scale_x,scale_y)
+### .draw_surf(draw_func,x,y,surface_width,surface_height,scale_x,scale_y)
 draws the supplied surface with the proper size and scaling
 |Argument|Type|Description|
 |-|-|-|
@@ -240,7 +240,7 @@ cam1.draw_surface(bg_surf,0,0);
 //draw the camera, and then draw a smiley on top of it in the middle of the game window.
 ```
 
-## .clone()
+### .clone()
 Clones the camera instance with it's variables and returns it as a new camera instance  
 *Returns*: `STANNcam instance`  
 
@@ -253,7 +253,7 @@ cam2.follow = obj_player2;
 This will make a clone of the first camera, and set it to follow the second player
 
 
-## .move(x,y,duration)
+### .move(x,y,duration)
 Moves the camera to a specific location in the room. Doesn't work if it's currently following an instance
 |Argument|Type|Description|
 |-|-|-|
@@ -269,7 +269,7 @@ var new_y = cam1.get_mouse_y();
 cam1.move(new_x,new_y,room_speed*0.5);
 ```
 
-## .set_size(width,height,duration)
+### .set_size(width,height,duration)
 Sets camera size
 
 |Argument|Type|Description|
@@ -285,7 +285,7 @@ cam1.set_size(global.game_w/2,global.game_h);
 cam2.set_size(global.game_w/2,global.game_h);
 ```
 
-## .offset(x,y,duration)
+### .offset(x,y,duration)
 Offsets the camera the specific amount from it's x,y position.
 |Argument|Type|Description|
 |-|-|-|
@@ -305,7 +305,7 @@ if(cam1.bounds_dist_w != 0){
 } else lookahead = false;
 ```
 
-## .zoom(zoom,duration)
+### .zoom(zoom,duration)
 Zooms the camera in or out. <br> zoom `1` is default <br> zoom `0.5` is zoomed in <br> zoom `2` is zoomed out
 
 |Argument|Type|Description|
@@ -338,7 +338,7 @@ if(mouse_wheel_up() || mouse_wheel_down()){
 }
 ```
 
-## .shake_screen(magnitude,duration)
+### .shake_screen(magnitude,duration)
 Shakes the camera
 
 |Argument|Type|Description|
@@ -355,7 +355,7 @@ function hurt_player(damage){
 }
 ```
 
-## .set_speed(spd,threshold)
+### .set_speed(spd,threshold)
 Sets the spd and threshold variables. 
 You can also set either of the variables manually with no issues
 
@@ -375,16 +375,16 @@ else if(keyboard_check_released(vk_shift)){
 }
 ```
 
-## .get_x()
+### .get_x()
 
 ## .get_y()
 Get the camera's top left corner position.
 If you need the middle of the camera use `.x` or `.y` <br>
 *Returns*: `Float`
 
-## .get_mouse_x()
+### .get_mouse_x()
 
-## .get_mouse_y()
+### .get_mouse_y()
 Mouse_x and mouse_y Do not work using stanncam so you can use these methods instead  
 
 Gets the mouse position within the room relative to the camera  
@@ -400,9 +400,9 @@ var new_y = cam1.get_mouse_y();
 cam1.move(new_x,new_y,room_speed*0.5);
 ```
 
-## .room_to_gui_x(x)
+### .room_to_gui_x(x)
 
-## .room_to_gui_y(y)
+### .room_to_gui_y(y)
 Returns where the specified position in the room would be on the GUI relative to the camera
 This assumes that the camera view is drawn at the 0,0 position with no scaling.
 So if you've drawn the camera at another position you need to offset this value to match  
@@ -416,7 +416,7 @@ var arrow_y = cam1.room_to_gui_y(obj_player.y);
 draw_sprite(spr_arrow,0,arrow_x,arrow_y);
 ```
 
-## .out_of_bounds(x,y,margin)
+### .out_of_bounds(x,y,margin)
 returns whether or not the specified position it outside the cameras view
 
 |Argument|Type|Description|
@@ -446,9 +446,9 @@ if(cam1.out_of_bounds(obj_player.x,obj_player.y,8) == true){
 }
 ```
 
-## .destroy()
+### .destroy()
 This marks the camera as destroyed, but it still exists until garbage collection gets around to it
 
-## .is_destroyed()
+### .is_destroyed()
 Returns whether the camera is marked as destroyed or not  
 *Returns*: `Boolean`
