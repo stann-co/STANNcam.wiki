@@ -23,8 +23,8 @@ It also sets these global variables which you can use throughout your game after
 |global.stanncams|array with all stanncams, filled with -1 by default|
 |global.game_w|Game width|
 |global.game_h|Game height|
-|global.res_w|Display resolution width|
-|global.res_h|Display resolution height|
+|global.res_w|Display resolution width, ie the final window size|
+|global.res_h|Display resolution height, ie the final window size|
 |global.gui_w|GUI width|
 |global.gui_h|GUI height|
 |global.window_mode|either windowed, fullscreened or borderless windowed |
