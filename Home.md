@@ -9,7 +9,7 @@ and instead gives full control on where and in which order to draw your differen
 
 # Documentation
 [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup)  
-[Methods & Variable definitions](https://github.com/jack27121/STANNcam/wiki/STANNcam)
+[Methods & Variable definitions](https://github.com/jack27121/STANNcam/wiki/Methods-&-Variable-Definitions)
 
 # Credits
 STANNcam is developed and maintained by Jack Conradsen  (STANN.co),  
