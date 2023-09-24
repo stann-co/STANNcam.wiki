@@ -133,6 +133,7 @@ These are all variables that can be gotten or set
 |bounds_dist_w, bounds_dist_h|`Float`|Get| these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
 |smooth_draw|`Boolean`|Get & Set| if movement should be smooth|
 |smooth_zoom|`Boolean`|Get & Set| if zooming/resizing should be smooth|
+|zoom_amount|`Float`|Get| the current zoom amount set by .zoom(zoom_amount, duration), if duration is more than 0 you can see the value gradually increase|
 |x_frac, y_frac|`Float`|Get|When `smooth_draw` and or `smooth_zoom` The fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
 |anim_curve|`animation_curve_id`|Get & Set| The animation curve used when the camera moves|
 |anim_curve_zoom|`animation_curve_id`|Get & Set| The animation curve used when the camera zooms in/out|
