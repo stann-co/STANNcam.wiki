@@ -38,7 +38,7 @@ Changes the display resolution of the game. It scales the game up to match, so e
 it also updates `global.res_w` & `global.res_h`
 |Argument|Type|Description|
 |-|-|-|
-|resolution_w, resolution_w|`Integer`|The new display resolution|
+|resolution_w, resolution_w|`Integer`|The new display/window resolution|
 
 ## stanncam_set_window_mode(window_mode)
 set game to be windowed/fullscreen/borderless
