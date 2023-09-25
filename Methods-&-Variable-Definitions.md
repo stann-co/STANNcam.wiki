@@ -312,7 +312,7 @@ Zooms the camera in or out. <br> zoom `1` is default <br> zoom `0.5` is zoomed i
 |Argument|Type|Description|
 |-|-|-|
 |zoom|`Float`|The new zoom level|
-|[duration]|`Float`|The duration it takes for the zoom_amount to be changed (in frames) <br> *default*: 0|
+|duration|`Float`|The duration it takes for the zoom_amount to be changed (in frames)|
 
 *Example 1*:
 ```gml
