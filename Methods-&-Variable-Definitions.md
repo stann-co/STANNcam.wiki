@@ -108,7 +108,6 @@ This creates a new stanncam instance, you can use to follow a player object or o
 |[width],[height]|`Integer`|The camera's Width and Height <br>*By Default*: both equal to `global.game_w` & `global.game_h`
 |[surface_extra_on]|`Boolean`|This will enable the camera to draw to an extra surface, allowing it to render itself recursively <br> *Default*: `false`|
 |[smooth_draw]|`Boolean`|Whether the camera should move smoothly, or snap to nearest integer, if you want 100% pixel perfection you can set this to false, but it will be a bit stuttery if the camera moves slowly <br> *Default*: `true`|
-|[smooth_zoom]|`Boolean`|Whether the camera should resize smoothly, or snap to nearest integer, if you want 100% pixel perfection you can set this to false, but it will be a bit stuttery if the camera gets resized slowly.<br> This is used both by `zoom()` and `set_size()`  <br> *Default*: `true`|
 
 *Example*:
 ```gml
@@ -132,9 +131,8 @@ These are all variables that can be gotten or set
 |bounds_w, bounds_h|`Float`|Get & Set|The camera's bounding box width and height, for the followed object to leave before the camera starts moving <br> *Default for both*: `20`|
 |bounds_dist_w, bounds_dist_h|`Float`|Get| these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
 |smooth_draw|`Boolean`|Get & Set| if movement should be smooth|
-|smooth_zoom|`Boolean`|Get & Set| if zooming/resizing should be smooth|
 |zoom_amount|`Float`|Get| the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase|
-|x_frac, y_frac|`Float`|Get|When `smooth_draw` and or `smooth_zoom` The fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
+|x_frac, y_frac|`Float`|Get|When `smooth_draw` is on, the fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
 |anim_curve|`animation_curve_id`|Get & Set| The animation curve used when the camera moves|
 |anim_curve_zoom|`animation_curve_id`|Get & Set| The animation curve used when the camera zooms in/out|
 |anim_curve_size|`animation_curve_id`|Get & Set| The animation curve used when the camera is resized|
@@ -253,7 +251,6 @@ cam2.follow = obj_player2;
 ```
 This will make a clone of the first camera, and set it to follow the second player
 
-
 ### .move(x,y,duration)
 Moves the camera to a specific location in the room. Doesn't work if it's currently following an instance
 |Argument|Type|Description|
@@ -339,6 +336,10 @@ if(mouse_wheel_up() || mouse_wheel_down()){
 }
 ```
 
+### .get_zoom_x()
+### .get_zoom_y()
+Get's the cameras current `.zoom_amount` <br> The reason it is split in two is in case you have `smooth_draw` turned off, then the zoom amount needs to be split in 2 axis to maintain pixel-perfection. If you exclusively have `smooth_draw` turned on (which it is by default) You can just as easily just grab .zoom_amount directly. 
+
 ### .shake_screen(magnitude,duration)
 Shakes the camera
 
@@ -377,14 +378,12 @@ else if(keyboard_check_released(vk_shift)){
 ```
 
 ### .get_x()
-
-## .get_y()
+### .get_y()
 Get the camera's top left corner position.
 If you need the middle of the camera use `.x` or `.y` <br>
 *Returns*: `Float`
 
 ### .get_mouse_x()
-
 ### .get_mouse_y()
 Mouse_x and mouse_y Do not work using stanncam so you can use these methods instead  
 
@@ -402,7 +401,6 @@ cam1.move(new_x,new_y,room_speed*0.5);
 ```
 
 ### .room_to_gui_x(x)
-
 ### .room_to_gui_y(y)
 Returns where the specified position in the room would be on the GUI relative to the camera
 This assumes that the camera view is drawn at the 0,0 position with no scaling.
