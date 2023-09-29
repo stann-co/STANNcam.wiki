@@ -131,7 +131,7 @@ These are all variables that can be gotten or set
 |bounds_w, bounds_h|`Float`|Get & Set|The camera's bounding box width and height, for the followed object to leave before the camera starts moving <br> *Default for both*: `20`|
 |bounds_dist_w, bounds_dist_h|`Float`|Get| these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
 |smooth_draw|`Boolean`|Get & Set| if movement should be smooth|
-|zoom_amount|`Float`|Get| the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase|
+|zoom_amount|`Float`|Get| the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase. <br>If `.smooth_draw` is turned off, you should be using `.get_zoom_x` and `.get_zoom_y` instead. To maintain pixel-perfection if you use this value to match anything  |
 |x_frac, y_frac|`Float`|Get|When `smooth_draw` is on, the fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
 |anim_curve|`animation_curve_id`|Get & Set| The animation curve used when the camera moves|
 |anim_curve_zoom|`animation_curve_id`|Get & Set| The animation curve used when the camera zooms in/out|
@@ -309,7 +309,7 @@ Zooms the camera in or out. <br> zoom `1` is default <br> zoom `0.5` is zoomed i
 |Argument|Type|Description|
 |-|-|-|
 |zoom|`Float`|The new zoom level|
-|duration|`Float`|The duration it takes for the zoom_amount to be changed (in frames)|
+|[duration]|`Float`|The duration it takes for the zoom_amount to be changed (in frames)<br> *default*: 0|
 
 *Example 1*:
 ```gml
