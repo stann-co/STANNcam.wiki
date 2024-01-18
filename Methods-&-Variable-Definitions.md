@@ -99,7 +99,39 @@ How much bigger the GUI resolution is from the game resolution
 How much bigger the Display resolution is from the game resolution  
 *Returns*: `Float` 
 
-# STANNcam instance methods/variables
+&nbsp;
+
+### stanncam_toggle_cameras_paused()
+Toggles whether or not to pause the `stanncam` camera.
+
+*Returns*: `Undefined`
+
+&nbsp;
+
+### stanncam_set_cameras_paused(_paused)
+Sets whether or not to pause the `stanncam` camera.
+
+|Argument|Type|Description|
+|-|-|-|
+|_paused|`Boolean`|Whether to pause or unpause all `stanncam` pause states|
+
+*Returns*: `Undefined`
+
+### stanncam_toggle_cameras_paused()
+Pauses each `stanncam` camera.
+
+*Returns*: `Undefined`
+
+&nbsp;
+
+### stanncam_toggle_cameras_unpaused()
+Unpauses each `stanncam` camera.
+
+*Returns*: `Undefined`
+
+&nbsp;
+
+# STANNcam Instance Methods/Variables
 ### new stanncam(x,y,width,height,surface_extra_on,smooth_draw)
 This creates a new stanncam instance, you can use to follow a player object or other and then display it's contents to the screen
 |Argument|Type|Description|
@@ -449,5 +481,58 @@ if(cam1.out_of_bounds(obj_player.x,obj_player.y,8) == true){
 This marks the camera as destroyed, but it still exists until garbage collection gets around to it
 
 ### .is_destroyed()
-Returns whether the camera is marked as destroyed or not  
+Returns whether or not the camera is marked as destroyed
+
 *Returns*: `Boolean`
+
+&nbsp;
+
+### .set_paused(paused)
+Sets the `stanncam` paused state.
+
+|Argument|Type|Description|
+|-|-|-|
+|paused|`Boolean`|Whether or not to pause the `stanncam`|
+
+*Returns*: `Undefined`
+
+*Example*:
+```gml
+// Toggles the game paused state and sets the stanncam camera as the same state
+if(keyboard_check_pressed(vk_escape)){
+	global.game_paused = !global.game_paused;
+	cam1.set_paused(global.game_paused);
+}
+```
+
+&nbsp;
+
+### .get_paused()
+Gets the `stanncam` paused state.
+
+*Returns*: `Boolean`
+
+*Example*:
+```gml
+// Draw GUI Event
+// Draw text on the screen while the stanncam camera is paused
+if(cam1.get_paused()){
+	draw_text(global.game_w * 0.5, global.game_h * 0.5, $"Camera {cam1.cam_id} Paused");
+}
+```
+
+&nbsp;
+
+### .toggle_paused()
+Flips the `stanncam` paused state to the opposite.
+
+*Returns*: `Undefined`
+
+*Example*:
+```gml
+// Toggles both the game pause state and stanncam camera pause state
+if(keyboard_check_pressed(vk_escape)){
+	global.game_paused = !global.game_paused;
+	cam1.toggle_paused();
+}
+```
