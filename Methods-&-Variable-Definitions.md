@@ -442,7 +442,7 @@ Zooms the camera in or out.<br>zoom `1` is default.<br>zoom `0.5` is zoomed in.<
 |zoom|`Float`|The new zoom level|
 |[duration]|`Float`|The duration it takes for the zoom_amount to be changed (in frames)<br> *default*: 0|
 
-*Example 1*:
+**Example 1**:
 
 ```gml
 // When holding down O the camera zooms out so you can see more of the level
@@ -454,7 +454,7 @@ if(keyboard_check_released(ord("O"))){
 }
 ```
 
-*Example 2*:
+**Example 2**:
 
 ```gml
 // Zoom in and out using the mouse scroll wheel
@@ -475,7 +475,7 @@ if(_dir != 0){
 
 Gets the cameras current `.zoom_amount`.
 
-The reason it is split in two separate functions is in case you have `smooth_draw` turned off, then the zoom amount needs to be split in 2 axis to maintain pixel-perfection. If you exclusively have `smooth_draw` turned on *(which it is by default)*, you can easily grab the `.zoom_amount` value directly. 
+The reason it is split in two separate functions is in case you have `smooth_draw` turned off, then the zoom amount needs to be split in 2 axis to maintain pixel-perfection. If you exclusively have `smooth_draw` turned on *(which it is by default)*, you can easily grab the `.zoom_amount` value directly.
 
 &nbsp;
 
