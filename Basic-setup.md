@@ -4,7 +4,7 @@ Find the latest version and download stanncam.yymps In your project go to `tools
 Import stanncam.yymps and import the stanncam folder. Everything else is purely for the example project
 
 # Basic setup
-When using STANNcam i'd recommend making a new persistent object to manage your main camera, and drawing it to the display
+When using STANNcam I'd recommend making a new persistent object to manage your main camera, and drawing it to the display
 But if you already have a game manager object, you can use that as well.
 
 ## Create event
