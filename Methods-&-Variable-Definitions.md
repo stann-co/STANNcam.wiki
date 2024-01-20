@@ -272,7 +272,7 @@ cam1.draw(0, 0);
 cam2.draw(global.width * 0.5, 0);
 ```
 
-This would draw 2 cameras next to each other, as a vertical split-screen.
+This draws 2 cameras next to each other as a vertical split-screen.
 
 &nbsp;
 
