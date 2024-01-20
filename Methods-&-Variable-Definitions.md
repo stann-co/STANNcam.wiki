@@ -375,7 +375,7 @@ surface_set_target();
 draw_sprite(spr_smiley, 0, global.game_w * 0.5, global.game_h * 0.5);
 surface_reset_target();
 cam1.draw(0, 0);
-cam1.draw_surface(_bg_surf, 0, 0);
+cam1.draw_surf(_bg_surf, 0, 0);
 ```
 
 &nbsp;
@@ -384,7 +384,7 @@ cam1.draw_surface(_bg_surf, 0, 0);
 
 Creates an exact clone of the current `stanncam` camera and returns it.
 
-**Returns**: `STANNcam instance`
+**Returns**: `stanncam`
 
 **Example**:
 
