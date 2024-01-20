@@ -1,17 +1,19 @@
 # Initializing STANNcam
+
 To start using STANNcam I recommend creating a new dedicated persistent camera object, or you can also use any Persistent manager object you have.
 
 &nbsp;
 
-## stanncam_init(game_w, game_h, resolution_w, resolution_h, gui_w, gui_h, window_mode)
+## stanncam_init(game_w, game_h, [resolution_w], [resolution_h], [gui_w], [gui_h], [window_mode])
 
 Initializes stanncam with different resolutions.
 
 |Argument|Type|Description|
 |-|-|-|
-|game_w, game_h|`Integer`|The size of the actual game, this will be scaled up to match the resolution|
-|[resolution_w]|`Integer`|The window resolution width<br> **Default:** same as `game_w`|
-|[resolution_h]|`Integer`|The window resolution height<br> **Default:** same as `game_h`|
+|game_w|`Integer`|The width of the actual game, this will be scaled up to match the resolution|
+|game_h|`Integer`|The height of the actual game, this will be scaled up to match the resolution|
+|[resolution_w]|`Integer`|The window resolution width<br>**Default:** same as `game_w`|
+|[resolution_h]|`Integer`|The window resolution height<br>**Default:** same as `game_h`|
 |[gui_w]|`Integer`|The GUI width resolution, can be independent of the game res<br>**Default:** Same as `game_w`|
 |[gui_h]|`Integer`|The GUI height resolution, can be independent of the game res<br>**Default:** Same as `game_h`|
 |[window_mode]|`STANNCAM_WINDOW_MODE`|The window mode can be either `STANNCAM_WINDOW_MODE.WINDOWED`, `STANNCAM_WINDOW_MODE.FULLSCREEN`, `STANNCAM_WINDOW_MODE.BORDERLESS`<br>**Default:** `STANNCAM_WINDOW_MODE.WINDOWED`|
@@ -28,7 +30,7 @@ It also sets these global variables which you can use throughout your game after
 
 |Global Var|Description|
 |-|-|
-|global.stanncams|Array containing all `stanncam` cameras, filled with -1 by default|
+|global.stanncams|Array containing all `stanncam` cameras<br>**Default:** -1|
 |global.game_w|Game width|
 |global.game_h|Game height|
 |global.res_w|Display resolution width, ie the final window size|
@@ -40,50 +42,56 @@ It also sets these global variables which you can use throughout your game after
 &nbsp;
 
 # STANNcam Manager Methods
-These methods controls the general variables in stanncam, and stuff such as resolution and setting whether the game should be fullscreened or windowed
+
+These methods control the general variables for STANNcam, and stuff such as resolution and setting whether the game should be fullscreened or windowed.
 
 &nbsp;
 
 ### stanncam_set_resolution(resolution_w, resolution_h)
-Changes the display resolution of the game. It scales the game up to match, so everything will still look pixel-perfect  
-it also updates `global.res_w` & `global.res_h`
+
+Changes the display resolution of the game. The game size will also scale to match the display resolution. This will keep everything looking pixel perfect!
+
 |Argument|Type|Description|
 |-|-|-|
-|resolution_w, resolution_w|`Integer`|The new display/window resolution|
+|resolution_w|`Integer`|Display/window resolution width|
+|resolution_h|`Integer`|Display/window resolution height|
 
 &nbsp;
 
 ### stanncam_set_window_mode(window_mode)
-set game to be windowed/fullscreen/borderless
-it also updates `global.window_mode`
+
+Sets the game's display mode.
+
 |Argument|Type|Description|
 |-|-|-|
-|window_mode|`STANNCAM_WINDOW_MODE`|The window mode either <br> `WINDOWED`, `FULLSCREEN`, `BORDERLESS`|
+|window_mode|`STANNCAM_WINDOW_MODE`|Possible display modes:<br>`STANNCAM_WINDOW_MODE.WINDOWED`, `STANNCAM_WINDOW_MODE.FULLSCREEN`, or `STANNCAM_WINDOW_MODE.BORDERLESS`|
 
 &nbsp;
 
 ### stanncam_set_windowed()
-sets game to be windowed
-it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.WINDOWED)`
+
+Sets the game to be displayed in a window.
 
 &nbsp;
 
 ### stanncam_set_fullscreen()
-sets game to be fullscreened
-it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.FULLSCREEN)`
+
+Sets the game to be displayed at full screen.
 
 &nbsp;
 
 ### stanncam_set_borderless()
-sets game to be borderless
-it effectively just runs `stanncam_set_window_mode(STANNCAM_WINDOW_MODE.BORDERLESS)`
+
+Sets the game to be displayed in a borderless window.
 
 &nbsp;
 
 ### stanncam_set_keep_aspect_ratio(on_off)
-It sets whether the game should maintain it's aspect ratio. *It is on by default*  
-If your game res is 640x480(4:3)  
-But your display resolution is 1920x1080(16:9) Then the game will be stretched out to match.
+
+It sets whether the game should maintain it's aspect ratio. *It is on by default*.
+<br>
+If your game res is 640x480(4:3), but your display resolution is 1920x1080(16:9), then the game will be stretched out to match.
+<br>
 So if you don't want that you can toggle it on, this will effectively overwrite the display resolution to 1440x1080(4:3)
 
 |Argument|Type|Description|
@@ -93,27 +101,36 @@ So if you don't want that you can toggle it on, this will effectively overwrite 
 &nbsp;
 
 ### stanncam_get_keep_aspect_ratio()
-Returns whether the game has *keep aspect ratio* enabled  
+
+Returns whether or not `keep_aspect_ratio` is enabled.
+
 **Returns**: `Boolean`
 
 &nbsp;
 
 ### stanncam_fullscreen_ratio_compensate_x()
 ### stanncam_fullscreen_ratio_compensate_y()
-If *keep aspect ratio* is turned on, and the window is wider than the resolution
+
+If `keep_aspect_ratio` is turned on, and the window is wider than the resolution.
+<br>
 Then the game wouldn't match the display resolutions, and so when drawing the game there would be a lot of black space on the right of the screen.
-This methods returns half of that empty space, so the drawing can be offset and appear in the middle of the screen  
-The `stanncam.draw` method already uses this by default, so it's rarely needed  
+<br>
+This methods returns half of that empty space, so the drawing can be offset and appear in the middle of the screen.
+<br>
+The `stanncam.draw` method already uses this by default, so it's rarely needed.
+
 **Returns**: `Float`
 
 &nbsp;
 
 ### stanncam_set_gui_resolution(gui_w, gui_h)
-Changes the GUI resolution of the game.
-it also updates `global.gui_w` & `global.gui_h`
+
+Changes the GUI resolution of the game. It also updates `global.gui_w` and `global.gui_h`.
+
 |Argument|Type|Description|
 |-|-|-|
-|gui_w, gui_w|`Integer`|The new GUI resolution|
+|gui_w|`Integer`|Width of the GUI resolution|
+|gui_h|`Integer`|Height of the GUI resolution|
 
 &nbsp;
 
@@ -143,18 +160,19 @@ Toggles whether or not to pause the `stanncam` camera.
 
 &nbsp;
 
-### stanncam_set_cameras_paused(_paused)
+### stanncam_set_cameras_paused(paused)
+
 Sets whether or not to pause the `stanncam` camera.
 
 |Argument|Type|Description|
 |-|-|-|
-|_paused|`Boolean`|Whether to pause or unpause all `stanncam` pause states|
+|paused|`Boolean`|Whether to pause or unpause all `stanncam` camera pause states|
 
 **Returns**: `Undefined`
 
 &nbsp;
 
-### stanncam_toggle_cameras_paused()
+### stanncam_cameras_pause()
 
 Pauses each `stanncam` camera.
 
@@ -162,25 +180,27 @@ Pauses each `stanncam` camera.
 
 &nbsp;
 
-### stanncam_toggle_cameras_unpaused()
+### stanncam_cameras_unpause()
 Unpauses each `stanncam` camera.
 
 **Returns**: `Undefined`
 
 &nbsp;
 
-# STANNcam Instance Methods/Variables
+# stanncam Instance Methods and Variables
 
-### new stanncam(x, y, width, height, surface_extra_on, smooth_draw)
+### new stanncam([x], [y], [width], [height], [surface_extra_on], [smooth_draw])
 
-This creates a new stanncam instance, you can use to follow a player object or other and then display it's contents to the screen.
+This creates a new `stanncam` camera instance, you can use to follow a player object or other and then display it's contents to the screen.
 
 |Argument|Type|Description|
 |-|-|-|
-|[x], [y]|`Float`|The camera's position <br> *By default*: both are `0`|
-|[width], [height]|`Integer`|The camera's Width and Height <br>*By Default*: both equal to `global.game_w` and `global.game_h` respectively
-|[surface_extra_on]|`Boolean`|This will enable the camera to draw to an extra surface, allowing it to render itself recursively <br> *Default*: `false`|
-|[smooth_draw]|`Boolean`|Whether the camera should move smoothly, or snap to nearest integer, if you want 100% pixel perfection you can set this to false, but it will be a bit stuttery if the camera moves slowly <br> *Default*: `true`|
+|[x]|`Float`|Camera's starting `x` position<br>**Default**: 0|
+|[y]|`Float`|Camera's starting `y` position<br>**Default**: 0|
+|[width]|`Integer`|Camera's width<br>**Default**: `global.game_w`
+|[height]|`Integer`|Camera's height<br>**Default**: `global.game_h`
+|[surface_extra_on]|`Boolean`|This will enable the camera to draw to an extra surface, allowing it to render itself recursively<br>**Default**: `false`|
+|[smooth_draw]|`Boolean`|Whether the camera should move smoothly, or snap to nearest integer. If you want your display to be pixel perfect, set this to `false`. However, it will be a bit stuttery if the camera moves slowly due to the nature of upscaling pixels.<br>**Default**: `true`|
 
 **Example**:
 
@@ -190,7 +210,7 @@ cam1 = new stanncam(obj_player.x, obj_player.y, global.game_w, global.game_h);
 cam1.follow = obj_player;
 ```
 
-This makes a new `stanncam`` instance, and sets it to follow the player.
+This makes a new `stanncam` instance, and sets it to follow the player object.
 
 &nbsp;
 
@@ -200,41 +220,46 @@ These are all variables that can be gotten or set.
 
 |Variable|Type|Should use get or set|Description|
 |-|-|-|-|
-|x, y|`Float`|Get|camera's x & y position|
-|width, height|`Integer`|Get|camera's Width  & Height|
-|offset_x, offset_y|`Integer`|Get|camera's x & y offset values|
-|follow|`instance_id` / `object_id`|Get & Set|The instance for the camera to follow, if it's set to `-1` it won't follow anything<br> *Default*: `-1`|
-|spd|`Float`|Get & Set|How fast the camera follows an object <br> *Default*: 10|
-|spd_threshold|`Float`|Get & Set|The minimum distance the follow target is away for the speed to be in full effect <br> *Default*: `50`|
-|room_constrain|`Boolean`|Get & Set|Wether the camera should be constrained to the room dimensions <br> *Default*: `false`|
-|bounds_w, bounds_h|`Float`|Get & Set|The camera's bounding box width and height, for the followed object to leave before the camera starts moving <br> *Default for both*: `20`|
-|bounds_dist_w, bounds_dist_h|`Float`|Get| these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
-|smooth_draw|`Boolean`|Get & Set| if movement should be smooth|
-|zoom_amount|`Float`|Get| the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase. <br>If `.smooth_draw` is turned off, you should be using `.get_zoom_x` and `.get_zoom_y` instead. To maintain pixel-perfection if you use this value to match anything  |
+|x|`Float`|Get|Camera's `x` position|
+|y|`Float`|Get|Camera's `y` position|
+|width|`Integer`|Get|Camera's width|
+|height|`Integer`|Get|Camera's height|
+|offset_x|`Integer`|Get|Camera's horizontal offset|
+|offset_y|`Integer`|Get|Camera's vertical offset|
+|follow|`Id.Instance`, `Asset.GMObject`, `noone`|Get & Set|Instance for the camera to follow. Set to `noone` to stop following.<br>**Default**: `noone`|
+|spd|`Float`|Get & Set|How fast the camera moves towards the `follow` instance<br>**Default**: 10|
+|spd_threshold|`Float`|Get & Set|The minimum distance the `follow` target is away for the speed to be in full effect<br>**Default**: 50|
+|room_constrain|`Boolean`|Get & Set|Whether the camera should be constrained to the room dimensions<br>**Default**: `false`|
+|bounds_w, bounds_h|`Float`|Get & Set|The camera's bounding box width and height, for the followed object to leave before the camera starts moving<br>*Default for both*: 20|
+|bounds_dist_w, bounds_dist_h|`Float`|Get|these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
+|smooth_draw|`Boolean`|Get & Set|if movement should be smooth|
+|zoom_amount|`Float`|Get|the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase.<br>If `.smooth_draw` is turned off, you should be using `.get_zoom_x` and `.get_zoom_y` instead. To maintain pixel-perfection if you use this value to match anything  |
 |x_frac, y_frac|`Float`|Get|When `smooth_draw` is on, the fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
-|anim_curve|`animation_curve_id`|Get & Set| The animation curve used when the camera moves|
-|anim_curve_zoom|`animation_curve_id`|Get & Set| The animation curve used when the camera zooms in/out|
-|anim_curve_size|`animation_curve_id`|Get & Set| The animation curve used when the camera is resized|
-|anim_curve_offset|`animation_curve_id`|Get & Set| The animation curve used when the camera gets offset|
-|debug_draw|`Boolean`|Get & Set| if enabled, it draws a visual indication of the bounding box
-|surface|`surface_id`|Get|The surface the camera draws to, if you need to do something fancy you can draw it manually|
-|surface_extra_on|`Boolean`|Get & Set|Wether the camera should draw to an extra surface, allowing it to draw itself recursively|
-|surface_extra|`surface_id`|Get|If `surface_extra_on` is true, this surface will copy the contents from surface at the end of every frame onto itself|
+|anim_curve|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera moves|
+|anim_curve_zoom|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera zooms in/out|
+|anim_curve_size|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera is resized|
+|anim_curve_offset|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera gets offset|
+|debug_draw|`Boolean`|Get & Set|Draws a visual indication of the bounding box when enabled|
+|surface|`Id.Surface`|Get|The surface the camera draws to, if you need to do something fancy you can draw it manually|
+|surface_extra_on|`Boolean`|Get & Set|Whether the camera should draw to an extra surface, allowing it to draw itself recursively|
+|surface_extra|`Id.Surface`|Get|If `surface_extra_on` is `true`, this surface will copy the contents from surface at the end of every frame onto itself|
 
 &nbsp;
 
-### .draw(x, y, scale_x, scale_y)
+### .draw(x, y, [scale_x], [scale_y])
 
-Draws the camera contents to the screen, the size will match the cameras width and height.
+Draws the camera contents to the screen, the size will match the camera's width and height.
 
 |Argument|Type|Description|
 |-|-|-|
-|x, y|`Float`|The position on the display to draw the camera's view|
-|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1|
+|x|`Float`|The `x` position on the game's display to draw the camera's view|
+|y|`Float`|The `y` position on the game's display to draw the camera's view|
+|[scale_x]|`Float`|The horizontal scale at which the camera's view will be drawn<br>**Default**: 1|
+|[scale_y]|`Float`|The vertical scale at which the camera's view will be drawn<br>**Default**: 1|
 
 **Example**:
 
-In the your camera objects Post Draw Event:
+In the your camera object's Post Draw Event:
 
 ```gml
 cam1.draw(0, 0);
@@ -247,20 +272,24 @@ cam1.draw(0, 0);
 cam2.draw(global.width * 0.5, 0);
 ```
 
-This would draw 2 cameras next to eachother, as a vertical split-screen.
+This would draw 2 cameras next to each other, as a vertical split-screen.
 
 &nbsp;
 
-### .draw_part(x, y, scale_x, scale_y, left, top, width, height)
+### .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
 
-Works similar to draw_sprite_part. You can draw the camera and have it be cropped.
+This will draw a cropped version of the camera's view to the display. It works similar to GameMaker's native [draw_sprite_part()](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Sprites_And_Tiles/draw_sprite_part.htm) function.
 
 |Argument|Type|Description|
 |-|-|-|
-|x, y|`Integer`|The position on the display to draw the camera's view|
-|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1|
-|left, top|`Integer`|The upper left corner of the camera crop|
-|width, height|`Integer`|The width and height, from the left and top|
+|x|`Integer`|`x` position where to draw part of the camera's view on the display|
+|y|`Integer`|`y` position where to draw part of the camera's view on the display|
+|left|`Integer`|Left position of the camera view to crop from|
+|top|`Integer`|Top position of the camera view to crop from|
+|width|`Integer`|Width of the camera view to draw from the left part|
+|height|`Integer`|Height of the camera view to draw from the top part|
+|[scale_x]|`Float`|Horizontal scale at which to draw the part of the camera's view<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale at which to draw the part of the camera's view<br>**Default**: 1|
 
 **Example**:
 
@@ -273,18 +302,19 @@ cam1.draw(0, 0, 1, 1, 10, 10, 200, 200);
 
 &nbsp;
 
-### .draw_special(draw_func, x, y, surface_width, surface_height, scale_x, scale_y)
+### .draw_special(draw_func, x, y, [surf_width], [surf_height], [scale_x], [scale_y])
 
 With this you can include a callback and draw anything, and still have it scaled and conform to the camera system. This could be useful if you want to draw a fancy background or foreground that conforms to the game.
 
 |Argument|Type|Description|
 |-|-|-|
-|draw_func|`Function`|The draw function to use|
-|x, y|`Integer`|The position on the display to draw the camera's view|
-|[surface_width], [surface_height]|`Integer`|The width and height of the special surface that's created <br> *By default*: the surface size is equal to the width and height of the camera 
-|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1|
-|left, top|`Integer`|The upper left corner of the camera crop|
-|width, height|`Integer`|The width and height, from the left and top|
+|draw_func|`Function`|Function that gets called to draw to the surface|
+|x|`Integer`|`x` position on the display to draw the camera's view|
+|y|`Integer`|`y` position on the display to draw the camera's view|
+|[surf_width]|`Integer`|Width of the surface<br>**Default**: `width`, width of the camera
+|[surf_height]|`Integer`|Height of the surface<br>**Default**: `height`, height of the camera
+|[scale_x]|`Float`|Horizontal scale to draw the camera's view<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale to draw the camera's view<br>**Default**: 1|
 
 **Example**:
 
@@ -317,17 +347,22 @@ cam1.draw(0, 0);
 
 &nbsp;
 
-### .draw_surf(draw_func, x, y, surface_width, surface_height, scale_x, scale_y)
+### .draw_surf(surface, x, y, [scale_x], [scale_y], [left], [top], [width], [height], [ratio_compensate])
 
 Draws the supplied surface with the proper size and scaling.
 
 |Argument|Type|Description|
 |-|-|-|
-|surface|`surface_id`|The surface to draw|
-|x, y|`Integer`|The position on the display to draw the camera's view|
-|[scale_x], [scale_y]|`Float`|The scale at which the camera's view should be drawn <br> *By default*: both are 1|
-|left, top|`Integer`|The upper left corner of the camera crop|
-|width, height|`Integer`|The width and height, from the left and top|
+|surface|`Id.Surface`|Surface to draw|
+|x|`Integer`|`x` position on the display to draw the camera's view|
+|y|`Integer`|`y` position on the display to draw the camera's view|
+|[scale_x]|`Float`|Horizontal scale the camera's view should be drawn at<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale the camera's view should be drawn at<br>**Default**: 1|
+|[left]|`Integer`|Left position of the camera view to crop from|
+|[top]|`Integer`|Top position of the camera view to crop from|
+|[width]|`Integer`|Width of the camera view to draw from the left part|
+|[height]|`Integer`|Height of the camera view to draw from the top part|
+|[ratio_compensate]|`Boolean`|Height of the camera view to draw from the top part<br>**Default**: `true`|
 
 **Example**:
 
@@ -363,7 +398,7 @@ This will make a clone of the first camera, and set it to follow the second play
 
 &nbsp;
 
-### .move(x, y, duration)
+### .move(x, y, [duration])
 
 Moves the camera to a specific location in the room. Doesn't work if it's currently following an instance.
 
@@ -373,7 +408,7 @@ This uses `anim_curve` for the movement, you can set this to your own animation 
 |-|-|-|
 |x|`Float`|X coordinate to move the camera to|
 |y|`Float`|Y coordinate to move the camera to|
-|[duration]|`Float`|Duration *(in frames)* it takes for the camera to move to its new position<br> *default*: 0|
+|[duration]|`Float`|Duration *(in frames)* it takes for the camera to move to its new position<br>**Default**: 0|
 
 **Example**:
 
@@ -386,14 +421,15 @@ cam1.move(_new_x, _new_y, game_get_speed(gamespeed_fps) * 0.5);
 
 &nbsp;
 
-### .set_size(width, height, duration)
+### .set_size(width, height, [duration])
 
 Sets camera size.
 
 |Argument|Type|Description|
 |-|-|-|
-|width, height|`Integer`|The width and height to set the camera
-|[duration]|`Float`|The duration it takes for the size to be changed (in frames) <br> *default*: 0|
+|width|`Integer`|Camera width|
+|height|`Integer`|Camera height|
+|[duration]|`Float`|The duration *(in frames)* it takes for the size change to be complete<br>**Default**: 0|
 
 This uses `anim_curve_size` for the animation, you can set this to your own animation curve
 
@@ -407,13 +443,17 @@ cam2.set_size(global.game_w * 0.5, global.game_h);
 
 &nbsp;
 
-### .offset(x, y, duration)
-Offsets the camera the specific amount from it's x, y position.
+### .offset(x, y, [duration])
+
+Displaces the camera's position with an offset amount.
+
 |Argument|Type|Description|
 |-|-|-|
-|x, y|`Float`|the offset amount|
-|[duration]|`Float`|The duration it takes for the camera to move to its new position (in frames) <br> *default*: 0|
-This uses `anim_curve_offset` for the offseting, you can set this to your own animation curve
+|x|`Float`|Horizontal camera offset|
+|y|`Float`|Vertical camera offset|
+|[duration]|`Float`|The duration it takes for the camera to move to its new position (in frames)<br>**Default**: 0|
+
+This uses `anim_curve_offset` for the offsetting, you can set this with your own animation curve.
 
 **Example**:
 
@@ -424,7 +464,7 @@ In the Step Event:
 if(cam1.bounds_dist_w != 0){
 	if(!lookahead){
 		cam1.offset(60*sign(cam1.bounds_dist_w), 0, game_get_speed(gamespeed_fps) *0.5);
-		lookahead = true; 
+		lookahead = true;
 	}
 } else {
 	lookahead = false;
@@ -433,14 +473,14 @@ if(cam1.bounds_dist_w != 0){
 
 &nbsp;
 
-### .zoom(zoom, duration)
+### .zoom(zoom, [duration])
 
-Zooms the camera in or out.<br>zoom `1` is default.<br>zoom `0.5` is zoomed in.<br> zoom `2` is zoomed out.
+Zooms the camera in or out.<br>zoom `1` is default.<br>zoom `0.5` is zoomed in.<br>zoom `2` is zoomed out.
 
 |Argument|Type|Description|
 |-|-|-|
 |zoom|`Float`|The new zoom level|
-|[duration]|`Float`|The duration it takes for the zoom_amount to be changed (in frames)<br> *default*: 0|
+|[duration]|`Float`|The duration it takes for the zoom_amount to be changed (in frames)<br>**Default**: 0|
 
 **Example 1**:
 
@@ -502,23 +542,22 @@ function hurt_player(damage){
 
 ### .set_speed(spd, threshold)
 
-Sets the spd and threshold variables. 
-You can also set either of the variables manually with no issues
+Sets the speed and threshold variables. You can also set either of the variables manually with no issues.
 
 |Argument|Type|Description|
 |-|-|-|
 |spd|`Float`|How fast the camera can move when following an instance|
-|threshold|`Float`|The minimum distance the follow target is away for the speed to be in full effect
+|threshold|`Float`|The minimum distance the follow target is away for the speed to be in full effect|
 
 **Example**:
 
 ```gml
 // When holding the running button the camera also goes faster
 if(keyboard_check_pressed(vk_shift)){
-	cam1.set_speed(10, 50)
+	cam1.set_speed(10, 50);
 }
-else if(keyboard_check_released(vk_shift)){
-	cam1.set_speed(1, 10)
+if(keyboard_check_released(vk_shift)){
+	cam1.set_speed(1, 10);
 }
 ```
 
@@ -581,14 +620,15 @@ draw_sprite(spr_arrow, 0, _arrow_x, _arrow_y);
 
 &nbsp;
 
-### .out_of_bounds(x, y, margin)
+### .out_of_bounds(x, y, [margin])
 
 Returns whether or not the position is outside the `stanncam` camera's view.
 
 |Argument|Type|Description|
 |-|-|-|
-|x, y|`Float`|The position within the room to check|
-|[margin]|`Float`|The margin of the bounds to check <br> *Default*: `0`|
+|x|`Float`|`x` value within room position|
+|y|`Float`|`y` value within room position|
+|[margin]|`Float`|The margin of the bounds to check<br>**Default**: `0`|
 
 **Returns**: `Boolean`
 
@@ -632,11 +672,11 @@ Returns whether or not the camera is marked as destroyed.
 
 ### .set_paused(paused)
 
-Sets the `stanncam` paused state.
+Sets the camera paused state.
 
 |Argument|Type|Description|
 |-|-|-|
-|paused|`Boolean`|Whether or not to pause the `stanncam`|
+|paused|`Boolean`|Whether or not to pause the camera|
 
 **Returns**: `Undefined`
 
@@ -654,7 +694,7 @@ if(keyboard_check_pressed(vk_escape)){
 
 ### .get_paused()
 
-Gets the `stanncam` paused state.
+Gets the camera paused state.
 
 **Returns**: `Boolean`
 
@@ -670,7 +710,7 @@ if(cam1.get_paused()){
 &nbsp;
 
 ### .toggle_paused()
-Flips the `stanncam` paused state to the opposite.
+Flips the camera paused state to the opposite.
 
 **Returns**: `Undefined`
 
