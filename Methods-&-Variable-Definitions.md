@@ -259,7 +259,7 @@ Draws the camera contents to the screen, the size will match the camera's width 
 
 **Example**:
 
-In the your camera object's Post Draw Event:
+In the your camera object's Post-Draw Event:
 
 ```gml
 cam1.draw(0, 0);
@@ -293,7 +293,7 @@ This will draw a cropped version of the camera's view to the display. It works s
 
 **Example**:
 
-In the your camera objects Post Draw Event:
+In the your camera object's Post-Draw Event:
 
 ```gml
 // Draw the camera contents cropped
@@ -318,7 +318,7 @@ With this you can include a callback and draw anything, and still have it scaled
 
 **Example**:
 
-In the your camera objects Post Draw Event:
+In the your camera object's Post-Draw Event:
 
 ```gml
 // Background is scaled up so it appears smooth when being parallaxed
@@ -362,11 +362,11 @@ Draws the supplied surface with the proper size and scaling.
 |[top]|`Integer`|Top position of the camera view to crop from|
 |[width]|`Integer`|Width of the camera view to draw from the left part|
 |[height]|`Integer`|Height of the camera view to draw from the top part|
-|[ratio_compensate]|`Boolean`|Height of the camera view to draw from the top part<br>**Default**: `true`|
+|[ratio_compensate]|`Boolean`|Whether or not to add an offset amount to the draw position to compensate for different aspect ratios<br>**Default**: `true`|
 
 **Example**:
 
-In the your camera objects Post Draw Event:
+In the your camera object's Post-Draw Event:
 
 ```gml
 // Draw the camera, and then draw a smiley on top of it in the middle of the game window
