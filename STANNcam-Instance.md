@@ -1,4 +1,5 @@
-## new stanncam([x], [y], [width], [height], [surface_extra_on], [smooth_draw])
+
+# new stanncam([x], [y], [width], [height], [surface_extra_on], [smooth_draw])
 
 This creates a new `stanncam` camera instance, you can use to follow a player object or other and then display it's contents to the screen.
 
@@ -23,7 +24,7 @@ This makes a new `stanncam` instance, and sets it to follow the player object.
 
 &nbsp;
 
-## Variables
+# Variables
 
 These are all variables that can be gotten or set.
 
@@ -55,7 +56,9 @@ These are all variables that can be gotten or set.
 
 &nbsp;
 
-### .draw(x, y, [scale_x], [scale_y])
+# Methods
+
+## .draw(x, y, [scale_x], [scale_y])
 
 Draws the camera contents to the screen, the size will match the camera's width and height.
 
@@ -85,7 +88,7 @@ This draws 2 cameras next to each other as a vertical split-screen.
 
 &nbsp;
 
-### .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
+## .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
 
 This will draw a cropped version of the camera's view to the display. It works similar to GameMaker's native [draw_sprite_part()](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Sprites_And_Tiles/draw_sprite_part.htm) function.
 
@@ -111,7 +114,7 @@ cam1.draw(0, 0, 1, 1, 10, 10, 200, 200);
 
 &nbsp;
 
-### .draw_special(draw_func, x, y, [surf_width], [surf_height], [scale_x], [scale_y])
+## .draw_special(draw_func, x, y, [surf_width], [surf_height], [scale_x], [scale_y])
 
 With this you can include a callback and draw anything, and still have it scaled and conform to the camera system. This could be useful if you want to draw a fancy background or foreground that conforms to the game.
 
@@ -156,7 +159,7 @@ cam1.draw(0, 0);
 
 &nbsp;
 
-### .draw_surf(surface, x, y, [scale_x], [scale_y], [left], [top], [width], [height], [ratio_compensate])
+## .draw_surf(surface, x, y, [scale_x], [scale_y], [left], [top], [width], [height], [ratio_compensate])
 
 Draws the supplied surface with the proper size and scaling.
 
@@ -189,7 +192,7 @@ cam1.draw_surf(_bg_surf, 0, 0);
 
 &nbsp;
 
-### .clone()
+## .clone()
 
 Creates an exact clone of the current `stanncam` camera and returns it.
 
@@ -207,7 +210,7 @@ This will make a clone of the first camera, and set it to follow the second play
 
 &nbsp;
 
-### .move(x, y, [duration])
+## .move(x, y, [duration])
 
 Moves the camera to a specific location in the room. Doesn't work if it's currently following an instance.
 
@@ -230,7 +233,7 @@ cam1.move(_new_x, _new_y, game_get_speed(gamespeed_fps) * 0.5);
 
 &nbsp;
 
-### .set_size(width, height, [duration])
+## .set_size(width, height, [duration])
 
 Sets camera size.
 
@@ -252,7 +255,7 @@ cam2.set_size(global.game_w * 0.5, global.game_h);
 
 &nbsp;
 
-### .offset(x, y, [duration])
+## .offset(x, y, [duration])
 
 Displaces the camera's position with an offset amount.
 
@@ -282,7 +285,7 @@ if(cam1.bounds_dist_w != 0){
 
 &nbsp;
 
-### .zoom(zoom, [duration])
+## .zoom(zoom, [duration])
 
 Zooms the camera in or out.<br>zoom `1` is default.<br>zoom `0.5` is zoomed in.<br>zoom `2` is zoomed out.
 
@@ -319,8 +322,8 @@ if(_dir != 0){
 
 &nbsp;
 
-### .get_zoom_x()
-### .get_zoom_y()
+## .get_zoom_x()
+## .get_zoom_y()
 
 Gets the cameras current `.zoom_amount`.
 
@@ -328,7 +331,7 @@ The reason it is split in two separate functions is in case you have `smooth_dra
 
 &nbsp;
 
-### .shake_screen(magnitude, duration)
+## .shake_screen(magnitude, duration)
 
 Shakes the camera.
 
@@ -349,7 +352,7 @@ function hurt_player(damage){
 
 &nbsp;
 
-### .set_speed(spd, threshold)
+## .set_speed(spd, threshold)
 
 Sets the speed and threshold variables. You can also set either of the variables manually with no issues.
 
@@ -372,8 +375,8 @@ if(keyboard_check_released(vk_shift)){
 
 &nbsp;
 
-### .get_x()
-### .get_y()
+## .get_x()
+## .get_y()
 
 Get the camera's top left corner position.
 
@@ -383,8 +386,8 @@ If you need the middle of the camera use `.x` or `.y`.
 
 &nbsp;
 
-### .get_mouse_x()
-### .get_mouse_y()
+## .get_mouse_x()
+## .get_mouse_y()
 
 `mouse_x` and `mouse_y` do not work using STANNcam so you must use these methods instead to get the mouse position.
 
@@ -407,8 +410,8 @@ cam1.move(_new_x, _new_y, game_get_speed(gamespeed_fps) *0.5);
 
 &nbsp;
 
-### .room_to_gui_x(x)
-### .room_to_gui_y(y)
+## .room_to_gui_x(x)
+## .room_to_gui_y(y)
 
 Returns where the specified position in the room would be on the GUI relative to the camera.
 
@@ -429,7 +432,7 @@ draw_sprite(spr_arrow, 0, _arrow_x, _arrow_y);
 
 &nbsp;
 
-### .out_of_bounds(x, y, [margin])
+## .out_of_bounds(x, y, [margin])
 
 Returns whether or not the position is outside the `stanncam` camera's view.
 
@@ -465,13 +468,13 @@ if(cam1.out_of_bounds(obj_player.x, obj_player.y, 8)){
 
 &nbsp;
 
-### .destroy()
+## .destroy()
 
 This marks the camera as destroyed, but it still exists until garbage collection gets around to it.
 
 &nbsp;
 
-### .is_destroyed()
+## .is_destroyed()
 
 Returns whether or not the camera is marked as destroyed.
 
@@ -479,7 +482,7 @@ Returns whether or not the camera is marked as destroyed.
 
 &nbsp;
 
-### .set_paused(paused)
+## .set_paused(paused)
 
 Sets the camera paused state.
 
@@ -501,7 +504,7 @@ if(keyboard_check_pressed(vk_escape)){
 
 &nbsp;
 
-### .get_paused()
+## .get_paused()
 
 Gets the camera paused state.
 
@@ -518,7 +521,7 @@ if(cam1.get_paused()){
 
 &nbsp;
 
-### .toggle_paused()
+## .toggle_paused()
 Flips the camera paused state to the opposite.
 
 **Returns**: `Undefined`
