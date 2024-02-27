@@ -6,13 +6,13 @@
 
 STANNcam is a camera and resolution manager system for GameMaker *(and onwards)*.
 
-It foregoes GameMaker's viewports and [`application_surface`](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/application_surface.htm), and instead gives full control on where and in which order to draw your different camera's contents to the screen.
+It foregoes GameMaker's viewports and instead gives full control over where and in which order to draw your different camera's contents to the screen.
 
 # Documentation
 
 When getting started using STANNcam, follow the [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup) instructions.
 <br>
-For a deeper dive into STANNcam's functionality, check out the [Methods & Variable definitions](https://github.com/jack27121/STANNcam/wiki/Methods-&-Variable-Definitions) page.
+For a deeper dive into STANNcam's functionality, check out the different pages on the right.
 
 # Credits
 
