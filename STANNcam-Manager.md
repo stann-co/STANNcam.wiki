@@ -1,3 +1,4 @@
+
 # Initializing STANNcam
 
 To start using STANNcam I recommend creating a new dedicated persistent camera object, or you can also use any Persistent manager object you have.
@@ -46,7 +47,7 @@ These methods control the global variables for STANNcam, and stuff such as resol
 
 &nbsp;
 
-### stanncam_set_resolution(resolution_w, resolution_h)
+## stanncam_set_resolution(resolution_w, resolution_h)
 
 Changes the display resolution of the game. The game size will also scale to match the display resolution. This will keep everything looking pixel perfect!
 
@@ -57,7 +58,7 @@ Changes the display resolution of the game. The game size will also scale to mat
 
 &nbsp;
 
-### stanncam_set_window_mode(window_mode)
+## stanncam_set_window_mode(window_mode)
 
 Sets the game's display mode.
 
@@ -67,25 +68,25 @@ Sets the game's display mode.
 
 &nbsp;
 
-### stanncam_set_windowed()
+## stanncam_set_windowed()
 
 Sets the game to be displayed in a window.
 
 &nbsp;
 
-### stanncam_set_fullscreen()
+## stanncam_set_fullscreen()
 
 Sets the game to be displayed at full screen.
 
 &nbsp;
 
-### stanncam_set_borderless()
+## stanncam_set_borderless()
 
 Sets the game to be displayed in a borderless window.
 
 &nbsp;
 
-### stanncam_set_keep_aspect_ratio(on_off)
+## stanncam_set_keep_aspect_ratio(on_off)
 
 It sets whether the game should maintain it's aspect ratio. *It is on by default*.
 <br>
@@ -99,7 +100,7 @@ So if you don't want that you can toggle it on, this will effectively overwrite 
 
 &nbsp;
 
-### stanncam_get_keep_aspect_ratio()
+## stanncam_get_keep_aspect_ratio()
 
 Returns whether or not `keep_aspect_ratio` is enabled.
 
@@ -107,8 +108,8 @@ Returns whether or not `keep_aspect_ratio` is enabled.
 
 &nbsp;
 
-### stanncam_fullscreen_ratio_compensate_x()
-### stanncam_fullscreen_ratio_compensate_y()
+## stanncam_fullscreen_ratio_compensate_x()
+## stanncam_fullscreen_ratio_compensate_y()
 
 If `keep_aspect_ratio` is turned on, and the window is wider than the resolution.
 <br>
@@ -122,7 +123,7 @@ The `stanncam.draw` method already uses this by default, so it's rarely needed.
 
 &nbsp;
 
-### stanncam_set_gui_resolution(gui_w, gui_h)
+## stanncam_set_gui_resolution(gui_w, gui_h)
 
 Changes the GUI resolution of the game. It also updates `global.gui_w` and `global.gui_h`.
 
@@ -133,8 +134,8 @@ Changes the GUI resolution of the game. It also updates `global.gui_w` and `glob
 
 &nbsp;
 
-### stanncam_get_gui_scale_x()
-### stanncam_get_gui_scale_y()
+## stanncam_get_gui_scale_x()
+## stanncam_get_gui_scale_y()
 
 How much bigger the GUI resolution is from the game resolution.
 
@@ -142,8 +143,8 @@ How much bigger the GUI resolution is from the game resolution.
 
 &nbsp;
 
-### stanncam_get_res_scale_x()
-### stanncam_get_res_scale_y()
+## stanncam_get_res_scale_x()
+## stanncam_get_res_scale_y()
 
 How much bigger the Display resolution is from the game resolution.
 
@@ -151,7 +152,7 @@ How much bigger the Display resolution is from the game resolution.
 
 &nbsp;
 
-### stanncam_toggle_cameras_paused()
+## stanncam_toggle_cameras_paused()
 
 Toggles whether or not to pause the `stanncam` camera.
 
@@ -159,7 +160,7 @@ Toggles whether or not to pause the `stanncam` camera.
 
 &nbsp;
 
-### stanncam_set_cameras_paused(paused)
+## stanncam_set_cameras_paused(paused)
 
 Sets whether or not to pause the `stanncam` camera.
 
@@ -171,7 +172,7 @@ Sets whether or not to pause the `stanncam` camera.
 
 &nbsp;
 
-### stanncam_cameras_pause()
+## stanncam_cameras_pause()
 
 Pauses each `stanncam` camera.
 
@@ -179,7 +180,7 @@ Pauses each `stanncam` camera.
 
 &nbsp;
 
-### stanncam_cameras_unpause()
+## stanncam_cameras_unpause()
 Unpauses each `stanncam` camera.
 
 **Returns**: `Undefined`
