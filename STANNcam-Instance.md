@@ -1,4 +1,5 @@
 
+
 # new stanncam([x], [y], [width], [height], [surface_extra_on], [smooth_draw])
 
 This creates a new `stanncam` camera instance, you can use to follow a player object or other and then display it's contents to the screen.
@@ -86,6 +87,25 @@ cam2.draw(global.width * 0.5, 0);
 
 This draws 2 cameras next to each other as a vertical split-screen.
 
+&nbsp;
+
+## .draw_no_compensate(x, y, [scale_x], [scale_y])
+
+Works exactly the same as `.draw` but doesn't compensate for when the window doesn't match the aspect ratio.
+
+**Image example:**
+
+![GameMaker_TmH45npKFr-small](https://github.com/jack27121/STANNcam/assets/46312671/5ac96feb-0506-4a50-acd3-3b945d35c217)
+![GameMaker_vwhQvzEzLj-small](https://github.com/jack27121/STANNcam/assets/46312671/3a9e6b02-837f-497f-ba5f-45281885c234)
+
+**Example**:
+In the your camera object's Post-Draw Event:
+
+```gml
+//draws the camera in the top left corner of the window
+//regardless of how the window is stretched
+cam1.draw_no_compensate(0, 0);
+```
 &nbsp;
 
 ## .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
@@ -430,6 +450,18 @@ var _arrow_y = cam1.room_to_gui_y(obj_player.y);
 draw_sprite(spr_arrow, 0, _arrow_x, _arrow_y);
 ```
 
+&nbsp;
+
+## .room_to_display_x(x)
+## .room_to_display_y(y)
+
+Returns where the specified position in the room would be on the game window relative to the camera.
+
+This assumes that the camera view is drawn at the 0, 0 position with no scaling.
+
+So if you've drawn the camera at another position you need to offset this value to match.
+
+**Returns**: `Float`
 &nbsp;
 
 ## .out_of_bounds(x, y, [margin])
