@@ -1,4 +1,3 @@
-# Preset resolutions
 These are merely presets, you can set your cameras and game resolution to whatever you want.
 If you think a specific resolution should be added as a preset, like a specific console or screen size, create an issue or pull-request
 
