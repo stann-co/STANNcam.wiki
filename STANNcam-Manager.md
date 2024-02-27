@@ -1,8 +1,6 @@
-
 # Initializing STANNcam
 
 To start using STANNcam I recommend creating a new dedicated persistent camera object, or you can also use any Persistent manager object you have.
-
 &nbsp;
 
 ## stanncam_init(game_w, game_h, [resolution_w], [resolution_h], [gui_w], [gui_h], [window_mode])
@@ -44,7 +42,7 @@ It also sets these global variables which you can use throughout your game after
 
 # STANNcam Manager Methods
 
-These methods control the general variables for STANNcam, and stuff such as resolution and setting whether the game should be fullscreened or windowed.
+These methods control the global variables for STANNcam, and stuff such as resolution and setting whether the game should be fullscreened, borderless or windowed.
 
 &nbsp;
 
