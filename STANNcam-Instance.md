@@ -502,7 +502,7 @@ if(cam1.out_of_bounds(obj_player.x, obj_player.y, 8)){
 
 ## .destroy()
 
-This marks the camera as destroyed, but it still exists until garbage collection gets around to it.
+This marks the camera as destroyed, but it still exists until it gets cleaned up by [Garbage Collection](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Garbage_Collection/Garbage_Collection.htm).
 
 &nbsp;
 
