@@ -502,7 +502,9 @@ if(cam1.out_of_bounds(obj_player.x, obj_player.y, 8)){
 
 ## .destroy()
 
-This marks the camera as destroyed, but it still exists until it gets cleaned up by [Garbage Collection](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Garbage_Collection/Garbage_Collection.htm).
+This function destroys the associated GameMaker camera, removes it from the manager's cameras, and frees any surfaces for that camera. The STANNcam is marked as *"destroyed"*, but it still exists until it gets cleaned up by [Garbage Collection](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Garbage_Collection/Garbage_Collection.htm).
+
+**Returns**: `Undefined`
 
 &nbsp;
 
@@ -554,7 +556,7 @@ if(cam1.get_paused()){
 &nbsp;
 
 ## .toggle_paused()
-Flips the camera paused state to the opposite.
+Toggles the camera paused state to the opposite value.
 
 **Returns**: `Undefined`
 
