@@ -29,7 +29,7 @@ This makes a new `stanncam` instance, and sets it to follow the player object.
 
 These are all variables that you can get or set.
 
-|Variable|Type|Should use get or set|Description|
+|Variable|Type|Getter or Setter|Description|
 |-|-|-|-|
 |x|`Float`|Get|Camera's `x` position|
 |y|`Float`|Get|Camera's `y` position|
