@@ -1,7 +1,7 @@
 These are merely presets, you can set your cameras and game resolution to whatever you want.
 If you think a specific resolution should be added as a preset, like a specific console or screen size, create an issue or pull-request
 
-## Retro console resolutions
+## Retro Console Resolutions
 You'd probably use one of these to initialize stanncam's game resolution, if you're going for a retro aesthetic
 |Name|Width|Height|
 |-|-|-|
@@ -13,7 +13,7 @@ You'd probably use one of these to initialize stanncam's game resolution, if you
 |NINTENDO_64_320_X_200|320|200|
 |PLAYSTATION_512_X_224|512|224|
 
-## Common desktop & console resolutions
+## Common Desktop & Console Resolutions
 |Name|Width|Height|
 |-|-|-|
 |DESKTOP_720P|1280|720|
