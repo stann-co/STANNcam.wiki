@@ -31,21 +31,21 @@ These are all variables that you can get or set.
 
 |Variable|Type|Getter or Setter|Description|
 |-|-|-|-|
-|x|`Float`|Get|Camera's `x` position|
-|y|`Float`|Get|Camera's `y` position|
-|width|`Integer`|Get|Camera's width|
-|height|`Integer`|Get|Camera's height|
-|offset_x|`Integer`|Get|Camera's horizontal offset|
-|offset_y|`Integer`|Get|Camera's vertical offset|
+|x|`Float`|Get|Camera's `x` position<br>**Default** 0|
+|y|`Float`|Get|Camera's `y` position<br>**Default** 0|
+|width|`Integer`|Get|Camera's width<br>**Default** `global.game_w`|
+|height|`Integer`|Get|Camera's height<br>**Default** `global.game_h`|
+|offset_x|`Integer`|Get|Camera's horizontal offset<br>**Default** 0|
+|offset_y|`Integer`|Get|Camera's vertical offset<br>**Default** 0|
 |follow|`Id.Instance`, `Asset.GMObject`, `noone`|Get & Set|Instance for the camera to follow. Set to `noone` to stop following.<br>**Default**: `noone`|
 |spd|`Float`|Get & Set|How fast the camera moves towards the `follow` instance<br>**Default**: 10|
 |spd_threshold|`Float`|Get & Set|The minimum distance the `follow` target is away for the speed to be in full effect<br>**Default**: 50|
 |room_constrain|`Boolean`|Get & Set|Whether the camera should be constrained to the room dimensions<br>**Default**: `false`|
-|bounds_w, bounds_h|`Float`|Get & Set|The camera's bounding box width and height, for the followed object to leave before the camera starts moving<br>*Default for both*: 20|
-|bounds_dist_w, bounds_dist_h|`Float`|Get|these tell you the followed objects distance from the bounding box edges. This is useful if you wanna for example make the camera be offset to look ahead, when the player walks to the right or left
-|smooth_draw|`Boolean`|Get & Set|if movement should be smooth|
-|zoom_amount|`Float`|Get|the current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase.<br>If `.smooth_draw` is turned off, you should be using `.get_zoom_x` and `.get_zoom_y` instead. To maintain pixel-perfection if you use this value to match anything  |
-|x_frac, y_frac|`Float`|Get|When `smooth_draw` is on, the fractional part of the cameras x and y position is separated, so when the cameras surface is drawn it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
+|bounds_w,<br>bounds_h|`Float`|Get & Set|Bounding box the followed object has to to leave in order for the camera to start moving<br>**Default**: 20|
+|bounds_dist_w,<br>bounds_dist_h|`Float`|Get|Distance the followed object is from the bounding box edges. This is useful, for example, if you want to make the camera offset to look ahead of the player when moving horizontally
+|smooth_draw|`Boolean`|Get & Set|If camera movement should be smooth|
+|zoom_amount|`Float`|Get|Current zoom amount set by `.zoom(zoom_amount, duration)` if duration is more than 0 you can see the value gradually increase.<br>If `.smooth_draw` is turned off, you should be using `.get_zoom_x` and `.get_zoom_y` instead. To maintain pixel-perfection if you use this value to match anything  |
+|x_frac,<br>y_frac|`Float`|Get|When `smooth_draw` is on, the fractional part of the camera's `x` and `y` positions are separated. So when the camera's surface is drawn, it can be used to make stuff appear to move smoothly. If you want to draw sprites that move with the camera, and they appear stuttery, adding these values might help|
 |anim_curve|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera moves|
 |anim_curve_zoom|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera zooms in/out|
 |anim_curve_size|`Asset.GMAnimCurve`|Get & Set|The animation curve used when the camera is resized|
@@ -54,6 +54,7 @@ These are all variables that you can get or set.
 |surface|`Id.Surface`|Get|The surface the camera draws to, if you need to do something fancy you can draw it manually|
 |surface_extra_on|`Boolean`|Get & Set|Whether the camera should draw to an extra surface, allowing it to draw itself recursively|
 |surface_extra|`Id.Surface`|Get|If `surface_extra_on` is `true`, this surface will copy the contents from surface at the end of every frame onto itself|
+|paused|`Boolean`|Get & Set|Whether the camera should update|
 
 &nbsp;
 
@@ -295,7 +296,7 @@ In the Step Event:
 // Makes the camera look ahead in the direction the player is going
 if(cam1.bounds_dist_w != 0){
 	if(!lookahead){
-		cam1.offset(60*sign(cam1.bounds_dist_w), 0, game_get_speed(gamespeed_fps) *0.5);
+		cam1.offset(60 * sign(cam1.bounds_dist_w), 0, game_get_speed(gamespeed_fps) * 0.5);
 		lookahead = true;
 	}
 } else {
@@ -317,7 +318,7 @@ Zooms the camera in or out.<br>zoom `1` is default.<br>zoom `0.5` is zoomed in.<
 **Example 1**:
 
 ```gml
-// When holding down O the camera zooms out so you can see more of the level
+// When holding down the "O" key, the camera zooms out to reveal more of the level
 if(keyboard_check_pressed(ord("O"))){
 	cam1.zoom(2, game_get_speed(gamespeed_fps) * 0.5);
 }
@@ -345,7 +346,7 @@ if(_dir != 0){
 ## .get_zoom_x()
 ## .get_zoom_y()
 
-Gets the cameras current `.zoom_amount`.
+Gets the camera's current `.zoom_amount`.
 
 The reason it is split in two separate functions is in case you have `smooth_draw` turned off, then the zoom amount needs to be split in 2 axis to maintain pixel-perfection. If you exclusively have `smooth_draw` turned on *(which it is by default)*, you can easily grab the `.zoom_amount` value directly.
 

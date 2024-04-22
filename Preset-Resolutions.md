@@ -21,4 +21,3 @@ You'd probably use one of these to initialize stanncam's game resolution, if you
 |DESKTOP_1080P|1920|1080|
 |DESKTOP_1440P|2560|1440|
 |DESKTOP_4K|3840|2160|
-

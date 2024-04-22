@@ -43,7 +43,7 @@ It also sets these global variables which you can use throughout your game after
 
 ## stanncam_destroy([application_surface_draw_enable])
 
-Remove all existing stanncam instances and removes the stanncam manager object. It's essentially the opposite of `stanncam_init` You can use this, if you halfway through your game for whatever reason wanna stop using stanncam.
+Remove all existing stanncam instances and removes the stanncam manager object. It's essentially the opposite of `stanncam_init` You can use this, if you halfway through your game for whatever reason want to stop using stanncam.
 
 |Argument|Type|Description|
 |-|-|-|
@@ -205,7 +205,7 @@ Using `STANNCAM_RES_PRESETS` enum to return a preset resolution. They're simply 
 
 |Argument|Type|Description|
 |-|-|-|
-|_preset_index|`STANNCAM_RES_PRESETS` / `Integer`|The resolution preset to return|
+|_preset_index|`STANNCAM_RES_PRESETS` / `Integer`|The index of the resolution preset to return|
 
 **Returns**: `{width, height}`
 

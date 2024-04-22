@@ -34,7 +34,7 @@ STANNcam disables the [`application_surface`](https://manual.gamemaker.io/monthl
 The `application_surface` is turned off so if you want your camera to show up, you need to use one of its [`.draw*()`](/Methods-&-Variable-Definitions#drawx-y-scale_x-scale_y) methods in the Post-Draw Event.
 
 ```gml
-// Here you also have the option to apply shaders before the cameras content is drawn.
+// Here you also have the option to apply shaders before the camera's content is drawn.
 // Or if you have a special parralax background object in your room you could draw it first.
 global.main_camera.draw(0, 0);
 ```
