@@ -1,8 +1,8 @@
-
-
 # new stanncam([x], [y], [width], [height], [surface_extra_on], [smooth_draw])
 
 This creates a new `stanncam` camera instance, you can use to follow a player object or other and then display it's contents to the screen.
+
+Returns: `Struct.stanncam`
 
 |Argument|Type|Description|
 |-|-|-|
