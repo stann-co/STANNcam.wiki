@@ -10,7 +10,7 @@ It foregoes GameMaker's viewports and instead gives full control over where and 
 
 # Documentation
 
-When getting started using STANNcam, follow the [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-setup) instructions.
+When getting started using STANNcam, follow the [Basic Setup](https://github.com/jack27121/STANNcam/wiki/Basic-Setup) instructions.
 <br>
 For a deeper dive into STANNcam's functionality, check out the different pages on the right.
 

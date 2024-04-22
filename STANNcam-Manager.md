@@ -201,7 +201,7 @@ Unpauses each `stanncam` camera.
 
 Using `STANNCAM_RES_PRESETS` enum to return a preset resolution. They're simply presets for common screen resolutions and certain retro consoles. You can just as easily use your own resolution when initializing stanncam or creating new cameras.
 
-[A list of all the preset resolutions can be seen here](https://github.com/jack27121/STANNcam/wiki/Preset-resolutions)
+[A list of all the preset resolutions can be seen here](https://github.com/jack27121/STANNcam/wiki/Preset-Resolutions)
 
 |Argument|Type|Description|
 |-|-|-|
@@ -221,7 +221,7 @@ Using `STANNCAM_RES_PRESETS` enum to return a preset resolution. They're simply 
 ## stanncam_get_preset_resolution_range([start], end)
 Works just like `stanncam_get_preset_resolution` but you instead supply start and end index, to return an array of specific resolution presets
 
-[A list of all the preset resolutions can be seen here](https://github.com/jack27121/STANNcam/wiki/Preset-resolutions)
+[A list of all the preset resolutions can be seen here](https://github.com/jack27121/STANNcam/wiki/Preset-Resolutions)
 
 |Argument|Type|Description|
 |-|-|-|
