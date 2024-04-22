@@ -27,7 +27,7 @@ This makes a new `stanncam` instance, and sets it to follow the player object.
 
 # Variables
 
-These are all variables that can be gotten or set.
+These are all variables that you can get or set.
 
 |Variable|Type|Should use get or set|Description|
 |-|-|-|-|
