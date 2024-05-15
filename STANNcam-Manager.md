@@ -18,6 +18,8 @@ Initializes stanncam with different resolutions.
 |[gui_h]|`Integer`|The GUI height resolution, can be independent of the game res<br>**Default:** Same as `game_h`|
 |[window_mode]|`STANNCAM_WINDOW_MODE`|The window mode can be either `STANNCAM_WINDOW_MODE.WINDOWED`, `STANNCAM_WINDOW_MODE.FULLSCREEN`, `STANNCAM_WINDOW_MODE.BORDERLESS`<br>**Default:** `STANNCAM_WINDOW_MODE.WINDOWED`|
 
+**Returns**: `Undefined`
+
 **Example**:
 
 ```gml
@@ -28,7 +30,7 @@ stanncam_init(320, 240, 1920, 1080);
 
 It also sets these global variables which you can use throughout your game afterwards.
 
-|Global Var|Description|
+|Global Variable|Description|
 |-|-|
 |global.stanncams|Array containing all `stanncam` cameras<br>**Default:** -1|
 |global.game_w|Game width|
@@ -48,6 +50,8 @@ Remove all existing stanncam instances and removes the stanncam manager object. 
 |Argument|Type|Description|
 |-|-|-|
 |application_surface_draw_enable|`Boolean`|`stanncam_init` sets `application_surface_drawing` to `false`. This determines whether to re-enable `application_surface_drawing` or not when destroying stanncam <br>**Default**: `true`|
+
+**Returns**: `Undefined`
 
 **Example**:
 
@@ -71,6 +75,8 @@ Changes the display resolution of the game. The game size will also scale to mat
 |resolution_w|`Integer`|Display/window resolution width|
 |resolution_h|`Integer`|Display/window resolution height|
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_set_window_mode(window_mode)
@@ -81,11 +87,15 @@ Sets the game's display mode.
 |-|-|-|
 |window_mode|`STANNCAM_WINDOW_MODE`|Possible display modes:<br>`STANNCAM_WINDOW_MODE.WINDOWED`, `STANNCAM_WINDOW_MODE.FULLSCREEN`, or `STANNCAM_WINDOW_MODE.BORDERLESS`|
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_set_windowed()
 
 Sets the game to be displayed in a window.
+
+**Returns**: `Undefined`
 
 &nbsp;
 
@@ -93,11 +103,15 @@ Sets the game to be displayed in a window.
 
 Sets the game to be displayed at full screen.
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_set_borderless()
 
 Sets the game to be displayed in a borderless window.
+
+**Returns**: `Undefined`
 
 &nbsp;
 
@@ -111,7 +125,9 @@ So if you don't want that you can toggle it on, this will effectively overwrite 
 
 |Argument|Type|Description|
 |-|-|-|
-|on_off|`Boolean`|either enables or disables it|
+|on_off|`Boolean`|Whether to enable maintaining aspect ratio|
+
+**Returns**: `Undefined`
 
 &nbsp;
 
@@ -147,6 +163,8 @@ Changes the GUI resolution of the game. It also updates `global.gui_w` and `glob
 |gui_w|`Integer`|Width of the GUI resolution|
 |gui_h|`Integer`|Height of the GUI resolution|
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_get_gui_scale_x()
@@ -171,6 +189,8 @@ How much bigger the Display resolution is from the game resolution.
 
 Toggles whether or not to pause the `stanncam` camera.
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_set_cameras_paused(paused)
@@ -181,21 +201,25 @@ Sets whether or not to pause the `stanncam` camera.
 |-|-|-|
 |paused|`Boolean`|Whether to pause or unpause all `stanncam` camera pause states|
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_cameras_pause()
 
 Pauses each `stanncam` camera.
 
+**Returns**: `Undefined`
+
 &nbsp;
 
 ## stanncam_cameras_unpause()
+
 Unpauses each `stanncam` camera.
 
 **Returns**: `Undefined`
 
 &nbsp;
-
 
 ## stanncam_get_preset_resolution(preset_index)
 
@@ -207,15 +231,16 @@ Using `STANNCAM_RES_PRESETS` enum to return a preset resolution. They're simply 
 |-|-|-|
 |_preset_index|`STANNCAM_RES_PRESETS` / `Integer`|The index of the resolution preset to return|
 
-**Returns**: `{width, height}`
+**Returns**: `Struct`
 
 **Example**:
 ```gml
 	//Initializes stanncam with a game resolution identical to a gameboy advance,
 	//but when drawn it's scaled up to a modern 1920 x 1080
-	var gameboy_res = stanncam_get_preset_resolution(STANNCAM_RES_PRESETS.GAME_BOY_ADVANCE_160P);
-	stanncam_init(gameboy_res.width, gameboy_res.height, 1920, 1080);
+	var _gameboy_res = stanncam_get_preset_resolution(STANNCAM_RES_PRESETS.GAME_BOY_ADVANCE_160P);
+	stanncam_init(_gameboy_res.width, _gameboy_res.height, 1920, 1080);
 ```
+
 &nbsp;
 
 ## stanncam_get_preset_resolution_range([start], end)
@@ -228,20 +253,22 @@ Works just like `stanncam_get_preset_resolution` but you instead supply start an
 |start|`STANNCAM_RES_PRESETS` / `Integer`|Starting index range **Default**: `0`|
 |end|`STANNCAM_RES_PRESETS` / `Integer`|Ending index range|
 
-**Returns**: `Array of {width, height}`
+**Returns**: `Array<Struct>`
 
 **Example**:
 could be used to get  list of resolutions to choose between in a graphics settings menu.
+
 ```gml
 //This sets resolutions to an array containing
 // DESKTOP_720P,DESKTOP_1366_X_768,DESKTOP_1080P, DESKTOP_1440P,
-var resolutions = stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.DESKTOP_720P,STANNCAM_RES_PRESETS.DESKTOP_1440P)
+var _resolutions = stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.DESKTOP_720P,STANNCAM_RES_PRESETS.DESKTOP_1440P);
 ```
+
 or
+
 ```gml
 //you can append multiple ranges together to cherry pick some specific resolutions
-var resolutions = stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.GAME_BOY_144P,STANNCAM_RES_PRESETS.GAME_BOY_ADVANCE_160P)
+var _resolutions = stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.GAME_BOY_144P,STANNCAM_RES_PRESETS.GAME_BOY_ADVANCE_160P);
 
-array_push(resolutions, stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.DESKTOP_720P,STANNCAM_RES_PRESETS.GAMDESKTOP_1080P) )
+array_push(_resolutions, stanncam_get_preset_resolution_range(STANNCAM_RES_PRESETS.DESKTOP_720P,STANNCAM_RES_PRESETS.GAMDESKTOP_1080P));
 ```
-&nbsp;

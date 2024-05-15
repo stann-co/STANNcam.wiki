@@ -107,6 +107,7 @@ In the your camera object's Post-Draw Event:
 //regardless of how the window is stretched
 cam1.draw_no_compensate(0, 0);
 ```
+
 &nbsp;
 
 ## .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
@@ -463,6 +464,7 @@ This assumes that the camera view is drawn at the 0, 0 position with no scaling.
 So if you've drawn the camera at another position you need to offset this value to match.
 
 **Returns**: `Float`
+
 &nbsp;
 
 ## .out_of_bounds(x, y, [margin])
