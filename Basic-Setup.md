@@ -44,7 +44,7 @@ global.main_camera.draw(0, 0);
 If you want GUI elements drawn relative to the sides of the screen,in the corners of the screen, you can use `global.gui_w` and `global.gui_h` to get the coordinates right
 
 ```gml
-// Draws text in the bottom-left corner of the screen
+// Draws text in the bottom-right corner of the screen
 var _padding = 10;
 draw_set_halign(fa_right);
 draw_set_valign(fa_bottom);
