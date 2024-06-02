@@ -35,7 +35,7 @@ The `application_surface` is turned off so if you want your camera to show up, y
 
 ```gml
 // Here you also have the option to apply shaders before the camera's content is drawn.
-// Or if you have a special parralax background object in your room you could draw it first.
+// Or if you have a special parallax background object in your room you could draw it first.
 global.main_camera.draw(0, 0);
 ```
 
