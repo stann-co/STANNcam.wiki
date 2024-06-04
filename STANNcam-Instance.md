@@ -60,160 +60,6 @@ These are all variables that you can get or set.
 
 # Methods
 
-## .draw(x, y, [scale_x], [scale_y])
-
-Draws the camera contents to the screen, the size will match the camera's width and height.
-
-|Argument|Type|Description|
-|-|-|-|
-|x|`Float`|The `x` position on the game's display to draw the camera's view|
-|y|`Float`|The `y` position on the game's display to draw the camera's view|
-|[scale_x]|`Float`|The horizontal scale at which the camera's view will be drawn<br>**Default**: 1|
-|[scale_y]|`Float`|The vertical scale at which the camera's view will be drawn<br>**Default**: 1|
-
-**Example**:
-
-In the your camera object's Post-Draw Event:
-
-```gml
-cam1.draw(0, 0);
-```
-
-Or
-
-```gml
-cam1.draw(0, 0);
-cam2.draw(global.width * 0.5, 0);
-```
-
-This draws 2 cameras next to each other as a vertical split-screen.
-
-&nbsp;
-
-## .draw_no_compensate(x, y, [scale_x], [scale_y])
-
-Works exactly the same as `.draw` but doesn't compensate for when the window doesn't match the aspect ratio.
-
-**Image example:**
-
-![GameMaker_TmH45npKFr-small](https://github.com/jack27121/STANNcam/assets/46312671/5ac96feb-0506-4a50-acd3-3b945d35c217)
-![GameMaker_vwhQvzEzLj-small](https://github.com/jack27121/STANNcam/assets/46312671/3a9e6b02-837f-497f-ba5f-45281885c234)
-
-**Example**:
-In the your camera object's Post-Draw Event:
-
-```gml
-//draws the camera in the top left corner of the window
-//regardless of how the window is stretched
-cam1.draw_no_compensate(0, 0);
-```
-
-&nbsp;
-
-## .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
-
-This will draw a cropped version of the camera's view to the display. It works similar to GameMaker's native [draw_sprite_part()](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Sprites_And_Tiles/draw_sprite_part.htm) function.
-
-|Argument|Type|Description|
-|-|-|-|
-|x|`Integer`|`x` position where to draw part of the camera's view on the display|
-|y|`Integer`|`y` position where to draw part of the camera's view on the display|
-|left|`Integer`|Left position of the camera view to crop from|
-|top|`Integer`|Top position of the camera view to crop from|
-|width|`Integer`|Width of the camera view to draw from the left part|
-|height|`Integer`|Height of the camera view to draw from the top part|
-|[scale_x]|`Float`|Horizontal scale at which to draw the part of the camera's view<br>**Default**: 1|
-|[scale_y]|`Float`|Vertical scale at which to draw the part of the camera's view<br>**Default**: 1|
-
-**Example**:
-
-In the your camera object's Post-Draw Event:
-
-```gml
-// Draw the camera contents cropped
-cam1.draw(0, 0, 1, 1, 10, 10, 200, 200);
-```
-
-&nbsp;
-
-## .draw_special(draw_func, x, y, [surf_width], [surf_height], [scale_x], [scale_y])
-
-With this you can include a callback and draw anything, and still have it scaled and conform to the camera system. This could be useful if you want to draw a fancy background or foreground that conforms to the game.
-
-|Argument|Type|Description|
-|-|-|-|
-|draw_func|`Function`|Function that gets called to draw to the surface|
-|x|`Integer`|`x` position on the display to draw the camera's view|
-|y|`Integer`|`y` position on the display to draw the camera's view|
-|[surf_width]|`Integer`|Width of the surface<br>**Default**: `width`, width of the camera
-|[surf_height]|`Integer`|Height of the surface<br>**Default**: `height`, height of the camera
-|[scale_x]|`Float`|Horizontal scale to draw the camera's view<br>**Default**: 1|
-|[scale_y]|`Float`|Vertical scale to draw the camera's view<br>**Default**: 1|
-
-**Example**:
-
-In the your camera object's Post-Draw Event:
-
-```gml
-// Background is scaled up so it appears smooth when being parallaxed
-parallax_background = function(){
-	var _scale_x = stanncam_get_res_scale_x();
-	var _scale_y = stanncam_get_res_scale_y();
-	
-	// Offset the camera from the middle of the room
-	var _offset_x = (-cam_.get_x() - cam_.__x_frac) * _scale_x;
-	var _pos_x = cam_.__x_frac - 200;
-	var _pos_y = cam_.__y_frac;
-	
-	draw_sprite_ext_tiled(spr_bg_layer00, 0, _pos_x + (_offset_x * 0.0), _pos_y, 2, 1, _scale_x, _scale_y);
-	draw_sprite_ext_tiled(spr_bg_layer01, 0, _pos_x + (_offset_x * 0.5), _pos_y, 2, 1, _scale_x, _scale_y);
-	draw_sprite_ext_tiled(spr_bg_layer02, 0, _pos_x + (_offset_x * 1.0), _pos_y, 2, 1, _scale_x, _scale_y);
-}
-
-// The parallax drawing is scaled down again
-var _scale_x = 1 / stanncam_get_res_scale_x();
-var _scale_y = 1 / stanncam_get_res_scale_y();
-
-// Draw a fancy parallax background before the main camera gets drawn
-cam1.draw_special(parallax_background, 0, 0, global.res_w, global.res_h, _scale_x, _scale_y);
-cam1.draw(0, 0);
-```
-
-&nbsp;
-
-## .draw_surf(surface, x, y, [scale_x], [scale_y], [left], [top], [width], [height], [ratio_compensate])
-
-Draws the supplied surface with the proper size and scaling.
-
-|Argument|Type|Description|
-|-|-|-|
-|surface|`Id.Surface`|Surface to draw|
-|x|`Integer`|`x` position on the display to draw the camera's view|
-|y|`Integer`|`y` position on the display to draw the camera's view|
-|[scale_x]|`Float`|Horizontal scale the camera's view should be drawn at<br>**Default**: 1|
-|[scale_y]|`Float`|Vertical scale the camera's view should be drawn at<br>**Default**: 1|
-|[left]|`Integer`|Left position of the camera view to crop from|
-|[top]|`Integer`|Top position of the camera view to crop from|
-|[width]|`Integer`|Width of the camera view to draw from the left part|
-|[height]|`Integer`|Height of the camera view to draw from the top part|
-|[ratio_compensate]|`Boolean`|Whether or not to add an offset amount to the draw position to compensate for different aspect ratios<br>**Default**: `true`|
-
-**Example**:
-
-In the your camera object's Post-Draw Event:
-
-```gml
-// Draw the camera, and then draw a smiley on top of it in the middle of the game window
-var _bg_surf = surface_create(global.game_w, global.game_h);
-surface_set_target();
-draw_sprite(spr_smiley, 0, global.game_w * 0.5, global.game_h * 0.5);
-surface_reset_target();
-cam1.draw(0, 0);
-cam1.draw_surf(_bg_surf, 0, 0);
-```
-
-&nbsp;
-
 ## .clone()
 
 Creates an exact clone of the current `stanncam` camera and returns it.
@@ -519,6 +365,8 @@ Returns whether or not the camera is marked as destroyed.
 
 &nbsp;
 
+# Pausing
+
 ## .set_paused(paused)
 
 Sets the camera paused state.
@@ -570,3 +418,160 @@ if(keyboard_check_pressed(vk_escape)){
 	global.game_paused = !global.game_paused;
 	cam1.toggle_paused();
 }
+```
+
+&nbsp;
+
+# Drawing
+
+## .draw(x, y, [scale_x], [scale_y])
+
+Draws the camera contents to the screen, the size will match the camera's width and height.
+
+|Argument|Type|Description|
+|-|-|-|
+|x|`Float`|The `x` position on the game's display to draw the camera's view|
+|y|`Float`|The `y` position on the game's display to draw the camera's view|
+|[scale_x]|`Float`|The horizontal scale at which the camera's view will be drawn<br>**Default**: 1|
+|[scale_y]|`Float`|The vertical scale at which the camera's view will be drawn<br>**Default**: 1|
+
+**Example**:
+
+In the your camera object's Post-Draw Event:
+
+```gml
+cam1.draw(0, 0);
+```
+
+Or
+
+```gml
+cam1.draw(0, 0);
+cam2.draw(global.width * 0.5, 0);
+```
+
+This draws 2 cameras next to each other as a vertical split-screen.
+
+&nbsp;
+
+## .draw_no_compensate(x, y, [scale_x], [scale_y])
+
+Works exactly the same as `.draw` but doesn't compensate for when the window doesn't match the aspect ratio.
+
+**Image example:**
+
+![GameMaker_TmH45npKFr-small](https://github.com/jack27121/STANNcam/assets/46312671/5ac96feb-0506-4a50-acd3-3b945d35c217)
+![GameMaker_vwhQvzEzLj-small](https://github.com/jack27121/STANNcam/assets/46312671/3a9e6b02-837f-497f-ba5f-45281885c234)
+
+**Example**:
+In the your camera object's Post-Draw Event:
+
+```gml
+//draws the camera in the top left corner of the window
+//regardless of how the window is stretched
+cam1.draw_no_compensate(0, 0);
+```
+
+&nbsp;
+
+## .draw_part(x, y, left, top, width, height, [scale_x], [scale_y])
+
+This will draw a cropped version of the camera's view to the display. It works similar to GameMaker's native [draw_sprite_part()](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Sprites_And_Tiles/draw_sprite_part.htm) function.
+
+|Argument|Type|Description|
+|-|-|-|
+|x|`Integer`|`x` position where to draw part of the camera's view on the display|
+|y|`Integer`|`y` position where to draw part of the camera's view on the display|
+|left|`Integer`|Left position of the camera view to crop from|
+|top|`Integer`|Top position of the camera view to crop from|
+|width|`Integer`|Width of the camera view to draw from the left part|
+|height|`Integer`|Height of the camera view to draw from the top part|
+|[scale_x]|`Float`|Horizontal scale at which to draw the part of the camera's view<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale at which to draw the part of the camera's view<br>**Default**: 1|
+
+**Example**:
+
+In the your camera object's Post-Draw Event:
+
+```gml
+// Draw the camera contents cropped
+cam1.draw(0, 0, 1, 1, 10, 10, 200, 200);
+```
+
+&nbsp;
+
+## .draw_special(draw_func, x, y, [surf_width], [surf_height], [scale_x], [scale_y])
+
+With this you can include a callback and draw anything, and still have it scaled and conform to the camera system. This could be useful if you want to draw a fancy background or foreground that conforms to the game.
+
+|Argument|Type|Description|
+|-|-|-|
+|draw_func|`Function`|Function that gets called to draw to the surface|
+|x|`Integer`|`x` position on the display to draw the camera's view|
+|y|`Integer`|`y` position on the display to draw the camera's view|
+|[surf_width]|`Integer`|Width of the surface<br>**Default**: `width`, width of the camera
+|[surf_height]|`Integer`|Height of the surface<br>**Default**: `height`, height of the camera
+|[scale_x]|`Float`|Horizontal scale to draw the camera's view<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale to draw the camera's view<br>**Default**: 1|
+
+**Example**:
+
+In the your camera object's Post-Draw Event:
+
+```gml
+// Background is scaled up so it appears smooth when being parallaxed
+parallax_background = function(){
+	var _scale_x = stanncam_get_res_scale_x();
+	var _scale_y = stanncam_get_res_scale_y();
+	
+	// Offset the camera from the middle of the room
+	var _offset_x = (-cam_.get_x() - cam_.__x_frac) * _scale_x;
+	var _pos_x = cam_.__x_frac - 200;
+	var _pos_y = cam_.__y_frac;
+	
+	draw_sprite_ext_tiled(spr_bg_layer00, 0, _pos_x + (_offset_x * 0.0), _pos_y, 2, 1, _scale_x, _scale_y);
+	draw_sprite_ext_tiled(spr_bg_layer01, 0, _pos_x + (_offset_x * 0.5), _pos_y, 2, 1, _scale_x, _scale_y);
+	draw_sprite_ext_tiled(spr_bg_layer02, 0, _pos_x + (_offset_x * 1.0), _pos_y, 2, 1, _scale_x, _scale_y);
+}
+
+// The parallax drawing is scaled down again
+var _scale_x = 1 / stanncam_get_res_scale_x();
+var _scale_y = 1 / stanncam_get_res_scale_y();
+
+// Draw a fancy parallax background before the main camera gets drawn
+cam1.draw_special(parallax_background, 0, 0, global.res_w, global.res_h, _scale_x, _scale_y);
+cam1.draw(0, 0);
+```
+
+&nbsp;
+
+## .draw_surf(surface, x, y, [scale_x], [scale_y], [left], [top], [width], [height], [ratio_compensate])
+
+Draws the supplied surface with the proper size and scaling.
+
+|Argument|Type|Description|
+|-|-|-|
+|surface|`Id.Surface`|Surface to draw|
+|x|`Integer`|`x` position on the display to draw the camera's view|
+|y|`Integer`|`y` position on the display to draw the camera's view|
+|[scale_x]|`Float`|Horizontal scale the camera's view should be drawn at<br>**Default**: 1|
+|[scale_y]|`Float`|Vertical scale the camera's view should be drawn at<br>**Default**: 1|
+|[left]|`Integer`|Left position of the camera view to crop from|
+|[top]|`Integer`|Top position of the camera view to crop from|
+|[width]|`Integer`|Width of the camera view to draw from the left part|
+|[height]|`Integer`|Height of the camera view to draw from the top part|
+|[ratio_compensate]|`Boolean`|Whether or not to add an offset amount to the draw position to compensate for different aspect ratios<br>**Default**: `true`|
+
+**Example**:
+
+In the your camera object's Post-Draw Event:
+
+```gml
+// Draw the camera, and then draw a smiley on top of it in the middle of the game window
+var _bg_surf = surface_create(global.game_w, global.game_h);
+surface_set_target();
+draw_sprite(spr_smiley, 0, global.game_w * 0.5, global.game_h * 0.5);
+surface_reset_target();
+cam1.draw(0, 0);
+cam1.draw_surf(_bg_surf, 0, 0);
+```
