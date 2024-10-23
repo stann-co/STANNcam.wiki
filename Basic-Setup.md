@@ -31,7 +31,7 @@ global.main_camera.follow = obj_player; // This will follow the player object
 
 STANNcam disables the [`application_surface`](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/application_surface.htm) once it's initiated.
 
-The `application_surface` is turned off so if you want your camera to show up, you need to use one of its [`.draw*()`](https://github.com/jack27121/STANNcam/wiki/STANNcam-Instance#drawx-y-scale_x-scale_y) methods in the Post-Draw Event.
+The `application_surface` is turned off so if you want your camera to show up, you need to use one of its [`.draw*()`](https://github.com/jack27121/STANNcam/wiki/STANNcam-Instance#drawing) methods in the Post-Draw Event.
 
 ```gml
 // Here you also have the option to apply shaders before the camera's content is drawn.
@@ -41,7 +41,7 @@ global.main_camera.draw(0, 0);
 
 ## Draw GUI
 
-If you want GUI elements drawn relative to the sides of the screen,in the corners of the screen, you can use `global.gui_w` and `global.gui_h` to get the coordinates right
+If you want GUI elements drawn relative to the sides of the screen, in the corners of the screen, you can use `global.gui_w` and `global.gui_h` to get the coordinates right.
 
 ```gml
 // Draws text in the bottom-right corner of the screen
