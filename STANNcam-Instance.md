@@ -273,7 +273,7 @@ So if you've drawn the camera at another position you need to offset this value 
 // Moves the camera to where the player clicks on screen
 var _new_x = cam1.get_mouse_x();
 var _new_y = cam1.get_mouse_y();
-cam1.move(_new_x, _new_y, game_get_speed(gamespeed_fps) *0.5);
+cam1.move(_new_x, _new_y, game_get_speed(gamespeed_fps) * 0.5);
 ```
 
 &nbsp;
