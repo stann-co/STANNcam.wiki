@@ -29,7 +29,7 @@ global.main_camera.follow = obj_player; // This will follow the player object
 
 ## Post-Draw Event
 
-STANNcam disables the [`application_surface`](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/application_surface.htm) once it's initiated.
+STANNcam disables drawing the [`application_surface`](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/application_surface.htm) automatically once it's initiated.
 
 The `application_surface` is turned off so if you want your camera to show up, you need to use one of its [`.draw*()`](https://github.com/jack27121/STANNcam/wiki/STANNcam-Instance#drawing) methods in the Post-Draw Event.
 
