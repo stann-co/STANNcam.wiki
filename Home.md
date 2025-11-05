@@ -25,7 +25,7 @@ Logo created by [chocoholicmonkey](https://chocoholicmonkey.newgrounds.com/)
 # Feedback/Contact
 If you have any issues, feedback, or questions, you can [create an issue here](https://github.com/jack27121/STANNcam/issues) on GitHub.
 <br>
-You can also reach out using STANNcam's dedicated channel in Juju Adam's [GameMaker Kitchen Discord server](https://discord.gg/Dac87U7XHS). When you do feel free to tag me **@stann.co** so I get notified!
+You can also reach out using STANNcam's dedicated channel in Juju Adam's [GameMaker Kitchen Discord server](https://discord.gg/gamemakerkitchen). When you do feel free to tag me **@stann.co** so I get notified!
 
 # License
 
