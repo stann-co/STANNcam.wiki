@@ -11,7 +11,7 @@ Returns: `Struct.stanncam`
 |[width]|`Integer`|Camera's width<br>**Default**: `global.game_w`
 |[height]|`Integer`|Camera's height<br>**Default**: `global.game_h`
 |[surface_extra_on]|`Boolean`|This will enable the camera to draw to an extra surface, allowing it to render itself recursively<br>**Default**: `false`|
-|[smooth_draw]|`Boolean`|Whether the camera should move smoothly, or snap to nearest integer. If you want your display to be pixel perfect, set this to `false`. However, it will be a bit stuttery if the camera moves slowly due to the nature of upscaling pixels.<br>**Default**: `true`|
+|[smooth_draw]|`Boolean`|Whether the camera should move smoothly, or snap to nearest integer. In most cases you want this to be false, but could work in games where a specific player isn't being followed, like RTS, strategy or similar games<br>**Default**: `false`|
 
 **Example**:
 
@@ -38,8 +38,7 @@ These are all variables that you can get or set.
 |offset_x|`Integer`|Get|Camera's horizontal offset<br>**Default** 0|
 |offset_y|`Integer`|Get|Camera's vertical offset<br>**Default** 0|
 |follow|`Id.Instance`, `Asset.GMObject`, `noone`|Get & Set|Instance for the camera to follow. Set to `noone` to stop following.<br>**Default**: `noone`|
-|spd|`Float`|Get & Set|How fast the camera moves towards the `follow` instance<br>**Default**: 10|
-|spd_threshold|`Float`|Get & Set|The minimum distance the `follow` target is away for the speed to be in full effect<br>**Default**: 50|
+|spd|`Float`|Get & Set|How fast the camera moves towards the `follow` instance, a value of 1 follows perfectly, and anything less will have it lag behind smoothly<br>**Default**: 1|
 |room_constrain|`Boolean`|Get & Set|Whether the camera should be constrained to the room dimensions<br>**Default**: `false`|
 |bounds_w,<br>bounds_h|`Float`|Get & Set|Bounding box the followed object has to to leave in order for the camera to start moving<br>**Default**: 20|
 |bounds_dist_w,<br>bounds_dist_h|`Float`|Get|Distance the followed object is from the bounding box edges. This is useful, for example, if you want to make the camera offset to look ahead of the player when moving horizontally
@@ -190,15 +189,6 @@ if(_dir != 0){
 
 &nbsp;
 
-## .get_zoom_x()
-## .get_zoom_y()
-
-Gets the camera's current `.zoom_amount`.
-
-The reason it is split in two separate functions is in case you have `smooth_draw` turned off, then the zoom amount needs to be split in 2 axis to maintain pixel-perfection. If you exclusively have `smooth_draw` turned on *(which it is by default)*, you can easily grab the `.zoom_amount` value directly.
-
-&nbsp;
-
 ## .shake_screen(magnitude, duration)
 
 Shakes the camera.
@@ -220,25 +210,19 @@ function hurt_player(damage){
 
 &nbsp;
 
-## .set_speed(spd, threshold)
+## .set_speed(spd)
 
-Sets the speed and threshold variables. You can also set either of the variables manually with no issues.
+Sets the speed variables. You can also set the variable manually with no issues.
 
 |Argument|Type|Description|
 |-|-|-|
-|spd|`Float`|How fast the camera can move when following an instance|
-|threshold|`Float`|The minimum distance the follow target is away for the speed to be in full effect|
+|spd|`Float`|How fast the camera can move when following an instance, between 1 and 0|
 
 **Example**:
 
 ```gml
-// When holding the running button the camera also goes faster
-if(keyboard_check_pressed(vk_shift)){
-	cam1.set_speed(10, 50);
-}
-if(keyboard_check_released(vk_shift)){
-	cam1.set_speed(1, 10);
-}
+// Sets the camera to move at half speed
+cam1.set_speed(0.5);
 ```
 
 &nbsp;
@@ -308,6 +292,24 @@ Returns where the specified position in the room would be on the game window rel
 This assumes that the camera view is drawn at the 0, 0 position with no scaling.
 
 So if you've drawn the camera at another position you need to offset this value to match.
+
+**Returns**: `Float`
+
+&nbsp;
+
+## .room_to_view(x)
+## .room_to_view(y)
+
+Converts room position to screen position, relative to the camera
+
+**Returns**: `Float`
+
+&nbsp;
+
+## .view_to_room(x)
+## .view_to_room(y)
+
+Converts screen position to room position, relative to the camera
 
 **Returns**: `Float`
 
